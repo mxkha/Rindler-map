@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Machine check of derivation/rindler-to-flrw.md.
+
+Every boxed or numbered claim in the document is recomputed here from the
+embedding (4) alone, with c, G, hbar, k_B kept symbolic. Run:
+
+    pip install sympy
+    python3 verify/verify_derivation.py
+
+Exit status is non-zero if any check fails.
+"""
+import math
+import sys
+
+import sympy as sp
+
+FAILED = []
+
+
+def check(label, ok):
+    print(f"  [{'ok' if ok else 'FAIL'}] {label}")
+    if not ok:
+        FAILED.append(label)
+
+
+def zero(expr):
+    """True if expr simplifies to 0 (hyperbolics rewritten as exponentials)."""
+    e = sp.simplify(expr)
+    if e == 0:
+        return True
+    return sp.simplify(sp.expand(e.rewrite(sp.exp))) == 0
+
+
+c, a, G, hbar, kB = sp.symbols("c alpha G hbar k_B", positive=True)
+xi, tau, s = sp.symbols("xi tau s", positive=True)
+chi, th, ph = sp.symbols("chi theta phi", real=True)
+k = sp.symbols("k", integer=True)
+eta = a * tau / c
+L = c**2 / a
+eta5 = sp.diag(-1, 1, 1, 1, 1)
+
+
+def dot5(u, v):
+    return (u.T * eta5 * v)[0]
+
+
+# ---------------------------------------------------------------- §2-§5
+print("§2-§5  embedding and induced metric")
+n = sp.Matrix([
+    sp.cos(chi),
+    sp.sin(chi) * sp.cos(th),
+    sp.sin(chi) * sp.sin(th) * sp.cos(ph),
+    sp.sin(chi) * sp.sin(th) * sp.sin(ph),
+])
+check("(2)  n.n = 1", zero((n.T * n)[0] - 1))
+gam = sp.simplify(n.jacobian([chi, th, ph]).T * n.jacobian([chi, th, ph]))
+check("(3)  pullback of delta is the round S^3 metric",
+      gam == sp.diag(1, sp.sin(chi)**2, sp.sin(chi)**2 * sp.sin(th)**2))
+
+X = sp.Matrix([xi * sp.sinh(eta)] + list(xi * sp.cosh(eta) * n))  # (cT, X^A)
+check("(4)  |X|^2 - c^2 T^2 = xi^2", zero(dot5(X, X) - xi**2))
+
+coords = [tau, xi, chi, th, ph]
+J = X.jacobian(coords)
+g5 = sp.simplify(J.T * eta5 * J)
+C2 = xi**2 * sp.cosh(eta)**2
+g10 = sp.diag(-(a * xi / c)**2, 1, C2, C2 * sp.sin(chi)**2,
+              C2 * sp.sin(chi)**2 * sp.sin(th)**2)
+check("(10) induced metric, diagonal, no dxi dtau term",
+      all(zero(e) for e in (g5 - g10)))
+
+# ---------------------------------------------------------------- §6
+print("§6  restriction to H_L")
+b = L * sp.cosh(eta)
+check("(12) b = L cosh(c tau / L)", zero(b - L * sp.cosh(c * tau / L)))
+g13 = g10.subs(xi, L)[[0, 2, 3, 4], [0, 2, 3, 4]]
+check("(13) g_tautau = -c^2 and spatial part = b^2 dOmega_3^2",
+      zero(g13[0, 0] + c**2) and zero(g13[1, 1] - b**2))
+
+# ---------------------------------------------------------------- §7
+print("§7  proper time and proper acceleration")
+rate = a * xi / c**2                       # dtau_p / dtau, eq (14)
+U = sp.diff(X, tau) / rate
+check("(14) U.U = -c^2 with dtau_p = (alpha xi / c^2) dtau", zero(dot5(U, U) + c**2))
+check("(14) rate = 1 exactly on xi = c^2/alpha", zero(rate.subs(xi, L) - 1))
+A = sp.simplify(sp.diff(U, tau) / rate)
+check("(15) |A|^2 = c^4 / xi^2", zero(dot5(A, A) - c**4 / xi**2))
+check("(15) a_5 = alpha on H_L", zero(sp.sqrt(dot5(A, A)).subs(xi, L) - a))
+
+# ---------------------------------------------------------------- §8-§9
+print("§8-§9  Hubble parameter")
+H = sp.simplify(sp.diff(b, tau) / b)
+check("(16) b_dot = c sinh(alpha tau / c)", zero(sp.diff(b, tau) - c * sp.sinh(eta)))
+check("(17) H = (alpha/c) tanh(alpha tau / c)", zero(H - a / c * sp.tanh(eta)))
+check("(18) H -> alpha/c as tau -> infinity", sp.limit(H, tau, sp.oo) == a / c)
+
+# ---------------------------------------------------------------- §10-§11
+print("§10-§11  Friedmann content for general k")
+rho_s, P_s = sp.symbols("rho P")
+rho = sp.solve(sp.Eq(H**2 + k * c**2 / b**2, 8 * sp.pi * G / 3 * rho_s), rho_s)[0]
+bdd = sp.diff(b, tau, 2)
+P = sp.solve(sp.Eq(bdd / b, -4 * sp.pi * G / 3 * (rho + 3 * P_s / c**2)), P_s)[0]
+sech2 = 1 / sp.cosh(eta)**2
+check("(25) b_ddot / b = alpha^2 / c^2", zero(bdd / b - a**2 / c**2))
+check("(24) rho(tau)", zero(rho - 3 * a**2 / (8 * sp.pi * G * c**2) * (1 + (k - 1) * sech2)))
+check("(28) P(tau)", zero(P + a**2 / (8 * sp.pi * G) * (3 + (k - 1) * sech2)))
+check("(29) P + rho c^2/3 = -alpha^2/(4 pi G), any k",
+      zero(P + rho * c**2 / 3 + a**2 / (4 * sp.pi * G)))
+w = P / (rho * c**2)
+check("(30) w(tau)", zero(w + (3 + (k - 1) * sech2) / (3 * (1 + (k - 1) * sech2))))
+rho1, P1 = rho.subs(k, 1), P.subs(k, 1)
+check("(31) k=+1: rho const, P = -rho c^2, w = -1",
+      zero(sp.diff(rho1, tau)) and zero(P1 + rho1 * c**2))
+Lam = 3 * a**2 / c**4
+check("(31) Lambda = 3/L^2 and rho = Lambda c^2/(8 pi G)",
+      zero(Lam - 3 / L**2) and zero(rho1 - Lam * c**2 / (8 * sp.pi * G)))
+
+# ---------------------------------------------------------------- §12
+print("§12  H_xi is de Sitter: ds5^2 = dxi^2 + xi^2 ds^2(dS_4, unit radius)")
+ds_unit = sp.diag(-1, sp.cosh(eta)**2, sp.cosh(eta)**2 * sp.sin(chi)**2,
+                  sp.cosh(eta)**2 * sp.sin(chi)**2 * sp.sin(th)**2)
+dEta_dTau = a / c
+ds_unit_tau = ds_unit.copy()
+ds_unit_tau[0, 0] = ds_unit[0, 0] * dEta_dTau**2
+check("(32) warped-product form of (10)",
+      all(zero(e) for e in (g10[[0, 2, 3, 4], [0, 2, 3, 4]] - xi**2 * ds_unit_tau)))
+
+# ---------------------------------------------------------------- §13
+print("§13  normal acceleration of ANY timelike curve on H_L")
+check("(33) comoving: A = (c^2/xi^2) X, purely normal", all(zero(e) for e in (A - c**2 / xi**2 * X)))
+# generic curve on H_L: X(s) with X.X = L^2 and U.U = -c^2 imply X.A = c^2.
+# Verify on an explicitly non-geodesic curve: boost + rotation in two planes.
+lam, om = sp.symbols("lambda omega", positive=True)
+n_s = sp.Matrix([sp.cos(om * s), sp.sin(om * s), 0, 0])
+Xs = sp.Matrix([L * sp.sinh(lam * s)] + list(L * sp.cosh(lam * s) * n_s))
+Us = sp.diff(Xs, s)
+norm2 = sp.simplify(-dot5(Us, Us))           # = c^2 (dtau_p/ds)^2
+As_raw = sp.diff(Xs, s, 2)
+check("(34) X.X = L^2 differentiated twice: X.U = 0, U.U + X.A = 0 (s-param.)",
+      zero(dot5(Xs, Us)) and zero(dot5(Us, Us) + dot5(Xs, As_raw)))
+check("(35) normal component of proper acceleration = c^2/L = alpha (generic curve)",
+      zero(dot5(Xs, As_raw) / norm2 * c**2 / L - a))
+TU = hbar * a / (2 * sp.pi * c * kB)
+TGH = hbar * (a / c) / (2 * sp.pi * kB)
+check("(36) hbar alpha/(2 pi c k_B) = hbar H_inf/(2 pi k_B)", zero(TU - TGH))
+
+# ---------------------------------------------------------------- §14
+print("§14  two-component reading and energy conditions")
+rhoL, PL = 3 * a**2 / (8 * sp.pi * G * c**2), -3 * a**2 / (8 * sp.pi * G)
+rx, Px = sp.simplify(rho - rhoL), sp.simplify(P - PL)
+check("(37) rho_x = 3(k-1)c^2/(8 pi G b^2)", zero(rx - 3 * (k - 1) * c**2 / (8 * sp.pi * G * b**2)))
+check("(38) w_x = -1/3 exactly", zero(Px / (rx * c**2) + sp.Rational(1, 3)))
+check("(39) rho c^2 + P = (k-1) alpha^2 sech^2 / (4 pi G)",
+      zero(rho * c**2 + P - (k - 1) * a**2 * sech2 / (4 * sp.pi * G)))
+rho_m1 = rho.subs(k, -1)
+u0 = sp.log(1 + sp.sqrt(2))                  # arccosh(sqrt 2)
+check("(40) k=-1: rho = 0 at alpha tau/c = arccosh(sqrt2) = ln(1+sqrt2)",
+      zero(rho_m1.subs(tau, u0 * c / a)))
+check("(40) k=-1: rho < 0 at tau = 0",
+      sp.simplify(rho_m1.subs(tau, 0)) == -3 * a**2 / (8 * sp.pi * G * c**2))
+w0 = w.subs(k, 0)
+check("(41) k=0: w = -(3 - sech^2)/(3 tanh^2) < -1 for finite tau",
+      zero(w0 + (3 - sech2) / (3 * sp.tanh(eta)**2))
+      and all(float(w0.subs({tau: t, a: 1, c: 1})) < -1 for t in (0.1, 1, 3)))
+
+# ---------------------------------------------------------------- §15
+print("§15  observational anchoring (closed k=+1 branch)")
+Om_k = sp.simplify(-c**2 / (b**2 * H**2))
+check("(42) Omega_k(tau) = -1/sinh^2(alpha tau / c)", zero(Om_k + 1 / sp.sinh(eta)**2))
+
+# numbers, CODATA 2018 + Planck 2018 (TT,TE,EE+lowE+lensing+BAO) + SH0ES 2022
+C, GN, HB, KB = 299792458.0, 6.67430e-11, 1.054571817e-34, 1.380649e-23
+MPC, LY, GYR = 3.0856775814913673e22, 9.4607304725808e15, 3.15576e16
+OMEGA_L = 0.6889
+
+print("\n  numbers                          Planck 67.4        SH0ES 73.04")
+rows = {}
+for label, H0kms in (("Planck", 67.4), ("SH0ES", 73.04)):
+    H0 = H0kms * 1e3 / MPC
+    rows[label] = dict(
+        H0=H0, alpha=C * H0, L=C / H0, L_gly=C / H0 / LY / 1e9,
+        rho=3 * H0**2 / (8 * math.pi * GN), Lam=3 * H0**2 / C**2,
+        T=HB * H0 / (2 * math.pi * KB), hubble_time=1 / H0 / GYR,
+    )
+fmt = {"H0": "H0  [1/s]", "alpha": "alpha = cH0 [m/s^2]", "L": "L = c/H0 [m]",
+       "L_gly": "L [Gly]", "rho": "rho [kg/m^3]", "Lam": "Lambda [1/m^2]",
+       "T": "T_dS [K]", "hubble_time": "1/H0 [Gyr]"}
+for key, name in fmt.items():
+    print(f"  {name:30s} {rows['Planck'][key]:12.4e}     {rows['SH0ES'][key]:12.4e}")
+print(f"  Lambda overshoot 1/Omega_Lambda   {1 / OMEGA_L:.3f}")
+print(f"  H_inf/H0 in LCDM = sqrt(Omega_L)  {math.sqrt(OMEGA_L):.3f}")
+for bound in (0.002, 0.004):
+    u = math.asinh(1 / math.sqrt(bound))
+    print(f"  |Omega_k| < {bound}:  alpha tau/c > {u:.2f}  "
+          f"(tau > {u * rows['Planck']['hubble_time']:.0f} Gyr)")
+print(f"  k=-1 WEC boundary ln(1+sqrt2)     {math.log(1 + math.sqrt(2)):.4f}")
+print(f"  alpha/(2 pi) [m/s^2]              {rows['Planck']['alpha'] / (2 * math.pi):.3e}")
+
+print()
+if FAILED:
+    print(f"{len(FAILED)} check(s) FAILED")
+    sys.exit(1)
+print("all checks passed")
