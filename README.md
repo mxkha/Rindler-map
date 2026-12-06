@@ -2,7 +2,7 @@
 
 Flat five-dimensional Minkowski space, sliced in Rindler coordinates, contains a closed expanding universe.
 This repository holds the derivation of that fact with every factor of $`c`$ explicit, a machine check of it, and
-(next) an interactive explorer of the geometry.
+an interactive explorer of the geometry.
 
 ## Contents
 
@@ -10,6 +10,7 @@ This repository holds the derivation of that fact with every factor of $`c`$ exp
 |---|---|
 | [`derivation/rindler-to-flrw.md`](derivation/rindler-to-flrw.md) | The derivation: from $`M^{1,4}`$ to the closed FLRW metric $`ds^2 = -c^2d\tau^2 + L^2\cosh^2(c\tau/L)\,d\Omega_3^2`$, its Friedmann content for any $`k`$, and its contact with observation. Equations (1)–(42). |
 | [`verify/verify_derivation.py`](verify/verify_derivation.py) | Recomputes the boxed results and key steps symbolically from the embedding alone (32 checks), and prints the numbers in §15. |
+| [`explorer/`](explorer/) | The interactive explorer: four linked panels over one time slider. Static files, no build step. |
 
 ## The result in one paragraph
 
@@ -29,15 +30,35 @@ python3 verify/verify_derivation.py
 
 The same checks run on every push (`.github/workflows/verify.yml`).
 
-## Roadmap: the explorer
+## The explorer
 
-An interactive page built on the derivation, each panel citing its equation numbers:
+Every panel shares one cosmic-time slider and cites the equations it draws.
 
 1. **The 5D Rindler wedge:** the $`(cT,|X|)`$ plane with the $`\xi = \text{const}`$ hyperbolae and light cone; a $`\xi`$
-   slider showing the proper-time rate (14) and acceleration (15).
-2. **The embedding:** de Sitter space as a hyperboloid, shown one dimension down ($`\mathrm{dS}_2 \subset M^{1,2}`$),
-   with worldlines, light rays and horizons drawn on it.
-3. **The cosmology:** $`b`$, $`H`$, $`\rho`$, $`P`$, $`w`$ against $`\tau`$; a $`k`$ switch showing the $`w=-1/3`$ component
-   (§14); $`H_0`$ presets (Planck, SH0ES).
-4. **Simulator:** launch observers and light signals and watch them cross the cosmological horizon; a "now"
-   slider bounded by the $`\Omega_k`$ limit (42).
+   slider showing the proper-time rate (14) and the 5D acceleration (15).
+2. **The universe as a surface:** de Sitter space one dimension down ($`\mathrm{dS}_2 \subset M^{1,2}`$), which you
+   can rotate. Light rays and the observer's horizons are straight lines on it. Flash light from the observer.
+3. **What fills it:** $`b`$, $`H`$, $`\rho`$, $`P`$, $`w`$ against $`\tau`$, with a $`k`$ switch that shows the
+   $`w=-1/3`$ component (§14) and where the energy conditions fail (40)–(41).
+4. **Light journey planner:** the conformal diagram with our event horizon. Pick a galaxy by distance: when its
+   light reaching us left and its redshift, when a signal sent now arrives, the last chance to send, and how
+   fast it recedes.
+
+The "Today" button sets the earliest time allowed by the curvature limit (42). $`H_0`$ presets are Planck 2018
+and SH0ES 2022.
+
+Run it locally. ES modules need a server, not `file://`:
+
+```bash
+cd explorer
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. To publish, point Cloudflare Pages (or GitHub Pages) at the `explorer/`
+folder; there is no build command.
+
+The maths is in [`explorer/js/model.js`](explorer/js/model.js) and is tested against the derivation's numbers:
+
+```bash
+node --test explorer/test/*.test.mjs
+```
