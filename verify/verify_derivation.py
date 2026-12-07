@@ -205,6 +205,74 @@ check("(49) a5^2 = a4^2 + alpha^2, as (35) requires", zero(a5sq - a4**2 - a**2))
 check("(49) Unruh(a5)^2 = (Hawking(kappa) / sqrt(f))^2: the Tolman law",
       zero(a5sq * (hbar / (2 * sp.pi * c * kB))**2 - (hbar * kappa / (2 * sp.pi * c * kB))**2 / fr))
 
+# ---------------------------------------------------------------- §17
+print("§17  on the other hand: the framework with mass")
+t = sp.symbols("t", real=True)
+A_ = sp.Function("a")(t)
+Ad = sp.diff(A_, t)
+cTdot = sp.sqrt(c**2 + Ad**2)               # c dT/dt, eq (50)
+# tangent vectors of the surface |X| = a(t), cT = int sqrt(c^2 + a_dot^2) dt
+Xa = sp.Matrix([0] + list(A_ * n))          # spatial part only; time part via cTdot
+Jt = sp.Matrix([cTdot] + list(Ad * n))
+Js = sp.Matrix.hstack(Jt, *(sp.Matrix([0] + list(A_ * sp.diff(n, v))) for v in (chi, th, ph)))
+g50 = sp.simplify(Js.T * eta5 * Js)
+check("(50) any closed FLRW: induced metric -c^2 dt^2 + a^2 dOmega_3^2",
+      all(zero(e) for e in (g50 - sp.diag(-c**2, A_**2, A_**2 * sp.sin(chi)**2,
+                                            A_**2 * sp.sin(chi)**2 * sp.sin(th)**2))))
+bt = L * sp.cosh(c * t / L)
+check("(51) a = b gives back cT = L sinh(ct/L): the framework",
+      zero(cTdot.subs(A_, bt).doit() - c * sp.cosh(c * t / L)))
+# 5D acceleration of a comoving worldline on any such surface
+Ut = sp.Matrix([cTdot] + list(Ad * n))         # d(cT, X)/dtau_p, with tau_p = t; U.U = -c^2
+At = sp.diff(Ut, t)
+check("(55) comoving acceleration is normal: A.U = 0 and A.(a d_chi n) = 0",
+      zero(dot5(At, Ut)) and zero(dot5(At, sp.Matrix([0] + list(A_ * sp.diff(n, chi))))))
+Add = sp.diff(A_, t, 2)
+check("(55) a_5^2 = a_ddot^2 / (1 + a_dot^2/c^2), for any a(t)",
+      zero(dot5(At, At) - Add**2 / (1 + Ad**2 / c**2)))
+# Lambda + dust, units L = c/H_inf and 1/H_inf:  a'^2 = a^2 + m/a - 1
+x, m = sp.symbols("x m", positive=True)
+gx = x**2 + m / x
+check("(52) acceleration equation (21) with dust + Lambda: a'' = a - m/(2a^2)",
+      zero(sp.diff(gx - 1, x) / 2 - (x - m / (2 * x**2))))
+mcrit = 2 / (3 * sp.sqrt(3))
+xs = sp.solve(sp.diff(gx, x), x)[0]
+check("(53) critical mass m_c = 2/(3 sqrt3): min of a^2 + m/a is 1, at a = 1/sqrt3",
+      zero(gx.subs(x, xs).subs(m, mcrit) - 1) and zero(xs.subs(m, mcrit) - 1 / sp.sqrt(3)))
+a5m = (x - m / (2 * x**2)) / sp.sqrt(gx)
+check("(55) a_5/alpha = (a - m/2a^2)/sqrt(a^2 + m/a); 0 at a = (m/2)^(1/3); -> 1 late",
+      zero(a5m.subs(x, (m / 2)**sp.Rational(1, 3))) and sp.limit(a5m, x, sp.oo) == 1)
+check("(54) profile inside the light cone: (d|X|/dcT)^2 = (g-1)/g < 1", zero((gx - 1) / gx - 1 + 1 / gx))
+
+import mpmath as mp  # noqa: E402  (numerical part of §17)
+mp.mp.dps = 25
+gnum = lambda A, M: A * A + M / A  # noqa: E731
+def delta(M):
+    return mp.quad(lambda A: mp.sqrt(gnum(A, M) / (gnum(A, M) - 1)) - 1, [0, 1, 10, mp.inf])
+def T_of(A, M):
+    return mp.quad(lambda X_: mp.sqrt(gnum(X_, M) / (gnum(X_, M) - 1)), [0, A])
+hug = all(abs((T_of(A, M) - delta(M))**2 - A * A + 1) < 1e-4 for M in (0.5, 2) for A in (500,))
+check("(56) late-time hug: (cT - c delta)^2 - |X|^2 -> -L^2 (m = 0.5, 2)", hug)
+
+OL, OK = 0.6889, -0.002
+OM = 1 - OL - OK
+a0 = math.sqrt(OL / abs(OK))
+mreal = OM * a0**3 / OL
+age_u = float(mp.quad(lambda A: 1 / mp.sqrt(gnum(A, mreal) - 1), [0, 1, a0]))
+H0p = 67.4e3 / 3.0856775814913673e22
+Hinf = H0p * math.sqrt(OL)
+check("(57) H0/H_inf = 1/sqrt(Omega_Lambda) today",
+      abs(math.sqrt(gnum(a0, mreal) - 1) / a0 - 1 / math.sqrt(OL)) < 1e-12)
+age = age_u / Hinf / 3.15576e16
+zacc = a0 / (mreal / 2)**(1 / 3) - 1
+check("(57) age within 0.1 Gyr of Planck's 13.79 Gyr (radiation neglected)", abs(age - 13.79) < 0.1)
+print(f"  closed Lambda+dust, Omega_m={OM:.4f}, Omega_L={OL}, Omega_k={OK}:  a0 = {a0:.3f} L,  m = {mreal:.1f}")
+print(f"  age = {age:.3f} Gyr,  z_acc = {zacc:.3f},  L = c/H_inf = {299792458 / Hinf / 9.4607304725808e15 / 1e9:.3f} Gly,"
+      f"  delta = {float(delta(mreal)):.4f} L")
+rhoL_inf = 3 * Hinf**2 / (8 * math.pi * 6.67430e-11)
+Linf = 299792458 / Hinf
+print(f"  total mass 2 pi^2 m rho_L L^3 = {2 * math.pi**2 * mreal * rhoL_inf * Linf**3:.3e} kg")
+
 # ---------------------------------------------------------------- §15
 print("§15  observational anchoring (closed k=+1 branch)")
 Om_k = sp.simplify(-c**2 / (b**2 * H**2))

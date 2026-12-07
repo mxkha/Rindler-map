@@ -3,8 +3,8 @@
 **A rigorous derivation with $`c`$ explicit throughout.**
 
 Every boxed result and the key intermediate steps below are recomputed symbolically from the embedding (4) by
-[`verify/verify_derivation.py`](../verify/verify_derivation.py) (45 checks). Equations (1)–(31) are the
-original derivation; §§12–16, equations (32)–(49), extend it.
+[`verify/verify_derivation.py`](../verify/verify_derivation.py) (56 checks). Equations (1)–(31) are the
+original derivation; §§12–17, equations (32)–(57), extend it.
 
 ---
 
@@ -575,6 +575,115 @@ Reissner–Nordström and Schwarzschild–(anti-)de Sitter embed in flat 6D (or 
 temperatures become Unruh temperatures. See Deser & Levin, *Phys. Rev. D* **59** (1999) 064004
 ([hep-th/9809159](https://arxiv.org/abs/hep-th/9809159)). This derivation covers only the de Sitter case.
 
+## §17. On the other hand: the framework with mass
+
+Everything so far has no matter in it. This section adds dust (pressureless matter) to the same closed universe
+and asks what changes. The answer: the beginning changes completely, the end does not change at all.
+
+**Any closed universe lives in the same 5D space.** Let $`a(t)`$ be any scale factor of a closed ($`k=+1`$)
+universe, with $`t`$ its cosmic time. Put the sphere of directions at radius $`a`$ and choose the 5D time so that
+
+```math
+|X| = a(t), \qquad c\,\frac{dT}{dt} = \sqrt{c^2 + \dot a^2}. \tag{50}
+```
+
+Then (1) induces exactly $`ds^2 = -c^2dt^2 + a(t)^2\,d\Omega_3^2`$, by the same cancellation as §5. With no matter,
+$`a = b = L\cosh(ct/L)`$ gives $`\sqrt{c^2+\dot b^2} = c\cosh(ct/L)`$ and so $`cT = L\sinh(ct/L)`$:
+
+```math
+\text{(50) with } a = b \;\Longrightarrow\; \text{the embedding (4) on } H_L. \tag{51}
+```
+
+The framework is the one member of this family that is a slice $`\xi = \text{const}`$.
+
+**Adding dust.** Keep the cosmological constant of the framework, $`\Lambda = 3\alpha^2/c^4`$, and add dust whose
+density thins as $`a^{-3}`$. Measure lengths in $`L = c^2/\alpha`$ and time in $`c/\alpha`$, and write $`a' = da/du`$
+with $`u = \alpha t/c`$. The Friedmann equations (20)–(21) become
+
+```math
+a'^2 = a^2 + \frac{m}{a} - 1, \qquad a'' = a - \frac{m}{2a^2}, \qquad
+m \equiv \frac{\rho_m(a)\,a^3}{\rho_\Lambda\,L^3}. \tag{52}
+```
+
+The single number $`m`$ says how much matter there is: the ratio of matter to $`\Lambda`$ density at the moment the
+universe has radius $`L`$. The total mass is $`2\pi^2 a^3\rho_m = 2\pi^2 m\,\rho_\Lambda L^3`$. $`m = 0`$ is the framework.
+
+**A threshold between bounce and Big Bang.** $`a'^2 \ge 0`$ needs $`a^2 + m/a \ge 1`$. The left side is smallest at
+$`a = (m/2)^{1/3}`$, where it equals $`3(m/2)^{2/3}`$. So there is a critical mass
+
+```math
+m_c = \frac{2}{3\sqrt3} \approx 0.385, \qquad \text{at which } a = \frac{1}{\sqrt3}\,L \text{ is the Einstein static universe.} \tag{53}
+```
+
+- $`m < m_c`$: a forbidden band of radii exists. The large-radius branch still **bounces**, like the framework,
+  at a radius a little below $`L`$. (A second, small branch is born in a Big Bang and recollapses.)
+- $`m > m_c`$: no forbidden band. The universe starts at $`a = 0`$, a **Big Bang**, and expands for ever.
+
+A little matter leaves the framework's bounce intact. Enough matter replaces it with a Big Bang.
+
+**Where it sits in 5D.** By (50), $`dT/du = \sqrt{a^2 + m/a}`$ and
+
+```math
+\Big(\frac{d|X|}{d(cT)}\Big)^2 = \frac{a'^2}{1 + a'^2} = 1 - \frac{1}{a^2 + m/a} < 1. \tag{54}
+```
+
+So the profile of a Big Bang universe in the $`(cT, |X|)`$ half-plane is timelike. It starts at the 5D origin
+(the Big Bang is a single point of $`M^{1,4}`$) and stays **inside the future light cone** of that point, while the
+framework's hyperbola lies outside it, in the Rindler wedge.
+
+**The 5D acceleration now changes in time.** For any closed universe, the comoving observers are still geodesics
+in 4D, and their 5D acceleration is still purely normal to the surface, with
+
+```math
+a_5 = \frac{|\ddot a|}{\sqrt{1 + \dot a^2/c^2}}, \qquad
+\frac{a_5}{\alpha} = \frac{\big|\,a - m/(2a^2)\,\big|}{\sqrt{a^2 + m/a}} \ \text{ for (52).} \tag{55}
+```
+
+For the framework this is the constant $`\alpha`$ of (15). With matter it has a history:
+
+- at the Big Bang, $`a_5 \to \infty`$;
+- it is **zero** at $`a = (m/2)^{1/3}`$, exactly when the expansion switches from slowing down to speeding up. At that
+  moment the 5D worldline is momentarily straight;
+- at late times $`a_5 \to \alpha`$: the framework's value.
+
+By §16 the 5D acceleration is what sets the temperature of the framework's horizon. Here it only approaches
+$`\alpha`$ late on; a universe with matter has no exact static patch, so no exact temperature is claimed for it.
+
+**It grows into the framework.** Let $`\delta = \lim_{t\to\infty}(T - a/c)`$; the limit exists because
+$`d(cT - a)/dt \to c^2/(2\dot a)`$, which decays exponentially. Then
+
+```math
+\big(cT - c\delta\big)^2 - |X|^2 \;\longrightarrow\; -L^2 \qquad (t \to \infty). \tag{56}
+```
+
+The universe with mass approaches the framework's hyperboloid $`H_L`$, shifted in 5D time by $`\delta`$. Matter changes
+only that shift and the early history. (The limit is checked numerically for several $`m`$.)
+
+**Our universe as one member.** Take Planck-like values for a slightly closed universe:
+$`\Omega_\Lambda = 0.6889`$, $`\Omega_k = -0.002`$, $`\Omega_m = 1 - \Omega_\Lambda - \Omega_k = 0.3131`$, radiation
+neglected. Then today's radius is $`a_0 = L\sqrt{\Omega_\Lambda/|\Omega_k|}`$ and $`m = \Omega_m (a_0/L)^3/\Omega_\Lambda`$.
+With $`H_0 = 67.4`$ km/s/Mpc:
+
+```math
+\frac{H_0}{H_\infty} = \frac{1}{\sqrt{\Omega_\Lambda}} = 1.205,\quad
+a_0 = 18.56\,L,\quad m = 2.9\times10^{3},\quad t_0 = 13.83\text{ Gyr},\quad z_{\rm acc} = 0.64. \tag{57}
+```
+
+The age agrees with Planck's 13.79 Gyr to the accuracy expected without radiation, and expansion begins to speed up
+at $`z \approx 0.64`$. The total mass is about $`1.5\times10^{57}`$ kg and $`\delta \approx 0.042\,L`$.
+
+**What this says about (19).** With matter present, today's rate $`H_0`$ is not the late-time rate: $`H_\infty =
+H_0\sqrt{\Omega_\Lambda} \approx 0.83\,H_0`$. Read through §17, the framework's $`\alpha`$ is
+
+```math
+\alpha = c\,H_\infty = c\,H_0\sqrt{\Omega_\Lambda} = 5.44\times10^{-10}\ \text{m/s}^2,\qquad
+L = \frac{c}{H_\infty} = 17.48\ \text{Gly}, \tag{19'}
+```
+
+and $`\Lambda = 3/L^2`$ then equals the measured value exactly, removing tension 2 of §15. Identification (19) is
+the special case of (19′) in which "today" is already at $`\tau\to\infty`$ (§9). Both readings are kept; the explorer
+defaults to (19′).
+
 ---
 
 ## What was assumed, what was derived
@@ -592,12 +701,16 @@ temperatures become Unruh temperatures. See Deser & Levin, *Phys. Rev. D* **59**
 - $`\Omega_k(\tau)`$ (42).
 - The static form (44), its link to cosmic time (45), the horizon as a 5D Rindler horizon (46), the surface
   gravity $`\kappa = \alpha`$ (47), the equality $`T_H = T_U`$ (48), and the Tolman law from the 5D acceleration (49).
+- With mass (§17): every closed universe embeds by (50); the critical mass (53); the timelike profile (54); the
+  5D acceleration (55); the late-time approach to $`H_L`$ (56, checked numerically); and the numbers (57).
 
 **Assumed:**
 
 - That the observed Hubble constant $`H_0`$ is the late-time asymptote $`H_\infty = \alpha/c`$ (identification (19)).
 - That the fluid sector is described by the given $`(\rho, P)`$; for $`k\ne1`$ this is two components (§14).
-- That the scale factor is $`b(\tau)`$ given by (12), not some other FLRW evolution.
+- That the scale factor is $`b(\tau)`$ given by (12), not some other FLRW evolution. §17 relaxes this by adding
+  dust, and keeps radiation out.
+- In §17, the Planck-like values $`\Omega_\Lambda`$, $`\Omega_k`$ and the reading (19′) of $`\alpha`$.
 
 **Imported, not derived here:**
 
