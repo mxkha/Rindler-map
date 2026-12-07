@@ -147,6 +147,22 @@ export function mountHyperboloid(root, store) {
   };
   store.on(update);
   update();
+
+  // autopilot: turn slowly and fire a flash every 1.5 s while the observer is on the drawn part of the surface
+  let sinceFlash = 0;
+  return {
+    canvas,
+    auto(dt, spin) {
+      if (spin) yaw += dt * 0.2;
+      const { u, mode } = store.state;
+      if (mode === 'mass' || Math.abs(u) > U_MAX) return;
+      sinceFlash += dt;
+      if (sinceFlash < 1.5) return;
+      sinceFlash = 0;
+      flashes.push(u);
+      if (flashes.length > 6) flashes.shift();
+    },
+  };
 }
 
 /** §17: the universe with mass as a surface of revolution, |X| = a(t), cT from (50), drawn in the same box. */

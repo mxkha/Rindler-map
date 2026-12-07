@@ -86,28 +86,6 @@ document.getElementById('now').addEventListener('click', () => {
 const startBtn = document.getElementById('bounce');
 startBtn.addEventListener('click', () => store.set({ u: store.universe().branch === 'bang' ? 0.002 : 0 }));
 
-const play = document.getElementById('play');
-let raf = 0;
-let last = 0;
-const step = (t) => {
-  const dt = last ? (t - last) / 1000 : 0;
-  last = t;
-  const U = store.universe();
-  let u = store.state.u + dt * 0.6;
-  if (u > U.uMax) u = U.uMin;
-  store.set({ u });
-  raf = requestAnimationFrame(step);
-};
-play.addEventListener('click', () => {
-  const on = play.getAttribute('aria-pressed') !== 'true';
-  play.setAttribute('aria-pressed', String(on));
-  play.textContent = on ? 'Pause' : 'Play';
-  if (on) {
-    last = 0;
-    raf = requestAnimationFrame(step);
-  } else cancelAnimationFrame(raf);
-});
-
 for (const input of document.querySelectorAll('input[name=preset]')) {
   input.addEventListener('change', () => store.set({ preset: input.value }));
 }
@@ -164,11 +142,100 @@ store.on(() => {
 });
 
 mountWedge(document.getElementById('wedge'), store);
-mountHyperboloid(document.getElementById('hyperboloid'), store);
+const hyper = mountHyperboloid(document.getElementById('hyperboloid'), store);
 mountCosmology(document.getElementById('cosmology'), store);
 mountLight(document.getElementById('light'), store);
 mountCompare(document.getElementById('compare'), store);
 store.set({});
+
+// ---- autopilot: everything moves on its own until you take hold of it
+// Time loops through the whole history, xi breathes, the galaxy drifts near and far, the mass sweeps through m_c
+// (mass mode), and the hyperboloid turns and flashes. Touching time or the surface pauses that motion for a few
+// seconds; setting xi, the galaxy or the mass yourself holds that value until Auto is pressed again.
+const autoBtns = [document.getElementById('auto'), document.getElementById('auto2')];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const auto = { on: !reduced, t: 0, holdTime: 0, holdYaw: 0, held: new Set() };
+const TIME_PAUSE = 8; // seconds
+const YAW_PAUSE = 6;
+const M_STEP = 0.02; // log10 m quantum, so each mass universe is tabulated once
+
+function showAuto() {
+  for (const b of autoBtns) {
+    b.setAttribute('aria-pressed', String(auto.on));
+    const n = auto.held.size + (auto.holdTime > auto.t ? 1 : 0);
+    b.textContent = auto.on ? (n ? 'Auto (partly)' : 'Auto: on') : 'Auto: off';
+  }
+}
+for (const b of autoBtns) {
+  b.addEventListener('click', () => {
+    // pressing Auto while something is held hands everything back; otherwise it toggles
+    if (auto.on && (auto.held.size || auto.holdTime > auto.t)) {
+      auto.held.clear();
+      auto.holdTime = auto.holdYaw = 0;
+    } else auto.on = !auto.on;
+    showAuto();
+  });
+}
+const pauseTime = () => {
+  auto.holdTime = auto.t + TIME_PAUSE;
+  showAuto();
+};
+const hold = (key) => () => {
+  auto.held.add(key);
+  showAuto();
+};
+for (const id of ['tau', 'tau2']) document.getElementById(id).addEventListener('input', pauseTime);
+for (const id of ['now', 'now2', 'bounce']) document.getElementById(id).addEventListener('click', pauseTime);
+document.querySelector('#wedge input[name=xi]').addEventListener('input', hold('xi'));
+document.querySelector('#light input[name=dist]').addEventListener('change', hold('chi'));
+document.querySelector('#light canvas').addEventListener('click', hold('chi'));
+mSlider.addEventListener('input', hold('m'));
+presetRow.addEventListener('click', hold('m'));
+hyper.canvas.addEventListener('pointerdown', () => (auto.holdYaw = auto.t + YAW_PAUSE));
+hyper.canvas.addEventListener('keydown', () => (auto.holdYaw = auto.t + YAW_PAUSE));
+
+let lastFrame = 0;
+function tick(now) {
+  requestAnimationFrame(tick);
+  if (!auto.on) {
+    lastFrame = 0;
+    return;
+  }
+  if (lastFrame && now - lastFrame < 30) return; // about 30 frames a second is plenty
+  const dt = lastFrame ? Math.min(0.1, (now - lastFrame) / 1000) : 0;
+  lastFrame = now;
+  const e = (auto.t += dt);
+  const st = store.state;
+  const patch = {};
+
+  if (st.mode === 'mass' && !auto.held.has('m')) {
+    const lm = Math.round((1.2 + 2.3 * Math.sin((2 * Math.PI * e) / 40)) / M_STEP) * M_STEP;
+    let m = 10 ** lm;
+    if (Math.abs(m / M.M_CRIT - 1) < 0.01) m = M.M_CRIT * (m < M.M_CRIT ? 0.99 : 1.01);
+    if (m !== st.m) patch.m = m;
+  }
+  const U = st.mode === 'mass' ? M.massUniverse(patch.m ?? st.m) : M.framework;
+  let u = Math.min(U.uMax, Math.max(U.uMin, st.u));
+  if (auto.holdTime <= e) {
+    u += dt * 0.6;
+    if (u >= U.uMax) u = U.uMin;
+  }
+  if (u !== st.u) patch.u = u;
+  if (!auto.held.has('xi')) patch.xi = Math.round((1.75 + 1.25 * Math.sin((2 * Math.PI * e) / 16)) * 1000) / 1000;
+  if (!auto.held.has('chi')) {
+    // proper distance now swings between 1 and 40 Gly on a log scale
+    const D = 10 ** (0.801 - 0.801 * Math.cos((2 * Math.PI * e) / 22));
+    patch.chi = Math.min(Math.PI, D / (store.scales().LGly * U.a(u)));
+  }
+  hyper.auto(dt, auto.holdYaw <= e);
+  store.set(patch);
+  if (auto.holdTime && auto.holdTime <= e) {
+    auto.holdTime = 0;
+    showAuto();
+  }
+}
+showAuto();
+requestAnimationFrame(tick);
 
 // colour scheme
 const themeBtn = document.getElementById('theme');

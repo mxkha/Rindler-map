@@ -34,6 +34,12 @@ The same checks run on every push (`.github/workflows/verify.yml`).
 
 Every panel shares one cosmic-time slider and cites the equations it draws.
 
+The page runs on autopilot: time loops through the whole history, the ξ slice breathes across the wedge, the
+planner's galaxy drifts between 1 and 40 Gly, the hyperboloid turns and fires light flashes, and in mass mode
+the mass sweeps from "still bounces", past the critical mass, to a Big Bang. Touching a control takes it over
+(time and the surface for a few seconds, ξ, the galaxy and the mass until **Auto** is pressed again). With
+reduced motion requested, the page starts paused.
+
 1. **The 5D Rindler wedge:** the $`(cT,|X|)`$ plane with the $`\xi = \text{const}`$ hyperbolae and light cone; a $`\xi`$
    slider showing the proper-time rate (14) and the 5D acceleration (15).
 2. **The universe as a surface:** de Sitter space one dimension down ($`\mathrm{dS}_2 \subset M^{1,2}`$), which you

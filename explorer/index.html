@@ -37,7 +37,7 @@
       <input id="tau" type="range" step="0.01">
       <output id="tau-out" for="tau"></output>
       <div class="buttons">
-        <button id="play" type="button" aria-pressed="false">Play</button>
+        <button id="auto" class="auto" type="button" aria-pressed="true" title="Let the values move on their own. Touching a control takes it over; press Auto to hand it back.">Auto</button>
         <button id="bounce" type="button">Bounce</button>
         <button id="now" type="button" title="Framework: earliest time with |Ω_k| below 0.002 (42). With mass: when H equals the measured H₀ (57)">Today</button>
       </div>
@@ -59,6 +59,7 @@
     <label for="tau2">Time</label>
     <input id="tau2" type="range" step="0.002">
     <output id="tau2-out" for="tau2"></output>
+    <button id="auto2" class="auto" type="button" aria-pressed="true">Auto</button>
     <button id="now2" type="button">Today</button>
   </div>
 
