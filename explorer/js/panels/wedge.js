@@ -85,8 +85,8 @@ export function mountWedge(root, store) {
     text(ctx, 'H_L : ξ = L = c²/α', F.X(1.4), F.Y(-0.75), { color: C.accent });
 
     // markers at the current tau; if off-scale, an arrow on the frame edge along the eta ray
-    const marker = (x, color) => {
-      const [r, t] = M.wedgePoint(x, u);
+    const marker = (x, color, point = M.wedgePoint(x, u)) => {
+      const [r, t] = point;
       if (inside(r, t)) {
         dot(ctx, F.X(r), F.Y(t), 5, color);
         return;
@@ -109,6 +109,43 @@ export function mountWedge(root, store) {
     };
     if (Math.abs(xi - 1) > 1e-3) marker(xi, C.second);
     marker(1, C.accent);
+
+    // §17: the universe with mass, |X| = a(t) and cT from (50), and the shifted copy of H_L it approaches (56)
+    if (store.state.mode === 'mass') {
+      const U = store.mass();
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(F.px0, F.py0, F.X(F.x1) - F.px0, F.Y(F.y0) - F.py0);
+      ctx.clip();
+      ctx.strokeStyle = C.mass;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      for (let i = 0; i <= 160; i++) {
+        const e = -2.5 + (5 * i) / 160;
+        const px = F.X(Math.cosh(e));
+        const py = F.Y(U.delta + Math.sinh(e));
+        if (i) ctx.lineTo(px, py);
+        else ctx.moveTo(px, py);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      const u0 = U.uMin;
+      for (let i = 0; i <= 600; i++) {
+        const uu = u0 + ((6 - u0) * i) / 600;
+        const [r, t] = U.profile(uu);
+        if (r > F.x1 + 1 || Math.abs(t) > F.y1 + 1) break;
+        if (i) ctx.lineTo(F.X(r), F.Y(t));
+        else ctx.moveTo(F.X(r), F.Y(t));
+      }
+      ctx.stroke();
+      ctx.restore();
+      if (U.branch === 'bang') dot(ctx, F.X(0), F.Y(0), 4, C.mass);
+      if (U.branch === 'bang') text(ctx, 'Big Bang', F.X(0) + 8, F.Y(0) + 16, { color: C.mass });
+      marker(0, C.mass, U.profile(u));
+    }
   });
 
   const update = () => {
@@ -122,6 +159,14 @@ export function mountWedge(root, store) {
       <div><dt>a₅ = c²/ξ <span class="eq">(15)</span></dt><dd>${fix(M.a5OverAlpha(xi), 3)} α = ${sci(sc.alpha / xi)} m/s²</dd></div>
       <div><dt>slice H<sub>ξ</sub> <span class="eq">(32)</span></dt><dd>de Sitter, radius ${fix(xi * sc.LGly, 3)} Gly</dd></div>
       <div><dt>position now <span class="eq">(4)</span></dt><dd>|X| = ${fix(xi * Math.cosh(u), 3)} L, cT = ${fix(xi * Math.sinh(u), 3)} L</dd></div>`;
+    if (store.state.mode === 'mass') {
+      const U = store.mass();
+      const [r, t] = U.profile(u);
+      out.innerHTML += `
+      <div class="m"><dt>with mass: position now <span class="eq">(50)</span></dt><dd>|X| = ${fix(r, 3)} L, cT = ${fix(t, 3)} L</dd></div>
+      <div class="m"><dt>with mass: 5D acceleration <span class="eq">(55)</span></dt><dd>${fix(U.a5(u), 3)} α</dd></div>
+      <div class="m"><dt>with mass: late-time shift δ <span class="eq">(56)</span></dt><dd>${fix(U.delta, 3)} L</dd></div>`;
+    }
     view.redraw();
   };
   store.on(update);

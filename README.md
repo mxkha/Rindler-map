@@ -44,8 +44,16 @@ Every panel shares one cosmic-time slider and cites the equations it draws.
    light reaching us left and its redshift, when a signal sent now arrives, the last chance to send, and how
    fast it recedes.
 
-The "Today" button sets the earliest time allowed by the curvature limit (42). $`H_0`$ presets are Planck 2018
-and SH0ES 2022.
+5. **On the other hand: the framework with mass** (§17): switch **Universe → With mass** and set the mass $`m`$
+   (presets run from none, through "still bounces" and the critical mass, to our universe). Every panel then
+   shows the mass universe in green beside the framework, and a table compares the two, each at its own today:
+   how it begins, its age, today's expansion rate, when it began speeding up, its 5D acceleration (55), its
+   event horizon, and the shared de Sitter future (56).
+
+In the framework, "Today" is the earliest time allowed by the curvature limit (42); with mass, it is when the
+expansion rate equals the measured $`H_0`$ (57). $`H_0`$ presets are Planck 2018 and SH0ES 2022. The reading of
+$`\alpha`$ can be (19), $`\alpha = cH_0`$, or (19′), $`\alpha = cH_0\sqrt{\Omega_\Lambda}`$; the default is (19′), and the
+mass model always uses it.
 
 Run it locally. ES modules need a server, not `file://`:
 

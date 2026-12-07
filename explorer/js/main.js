@@ -1,15 +1,22 @@
 import * as M from './model.js';
-import { fix, redrawAll } from './plot.js';
+import { fix, redrawAll, sci } from './plot.js';
+import { mountCompare } from './panels/compare.js';
 import { mountCosmology } from './panels/cosmology.js';
 import { mountHyperboloid } from './panels/hyperboloid.js';
 import { mountLight } from './panels/light.js';
 import { mountWedge } from './panels/wedge.js';
 
-const NOW = M.uFromOmegaKBound(0.002); // §15: |Omega_k| < 0.002
-const U_RANGE = [-4.5, 6];
+const MASS_PRESETS = [
+  { id: 'none', label: 'No mass', m: 0 },
+  { id: 'little', label: 'A little: still bounces', m: 0.2 },
+  { id: 'linger', label: 'Just past m_c: lingers', m: 0.4 },
+  { id: 'bang', label: 'Enough for a Big Bang', m: 2 },
+  { id: 'ours', label: 'Our universe', m: M.OUR_M },
+];
+const LOG_M = [-2, 4]; // slider range for log10 m
 
 const store = {
-  state: { u: NOW, preset: 'planck', k: 1, xi: 1, chi: 0.03 },
+  state: { u: M.framework.today, preset: 'planck', reading: "19'", k: 1, xi: 1, chi: 0.03, mode: 'framework', m: M.OUR_M },
   listeners: [],
   on(f) {
     this.listeners.push(f);
@@ -21,19 +28,63 @@ const store = {
   H0() {
     return M.PRESETS[this.state.preset].H0;
   },
+  /** The mass model always reads alpha as c H_inf (19'), as §17 does. */
+  reading() {
+    return this.state.mode === 'mass' ? "19'" : this.state.reading;
+  },
   scales() {
-    return M.scales(this.H0());
+    return M.scales(this.H0(), this.reading());
+  },
+  /** The universe the panels follow. */
+  universe() {
+    return this.state.mode === 'mass' ? M.massUniverse(this.state.m) : M.framework;
+  },
+  mass() {
+    return M.massUniverse(this.state.m);
   },
 };
 
-// ---- global controls: time, H0 preset, curvature
+// ---- universe switch and mass controls
+const massBox = document.getElementById('mass-controls');
+const mSlider = document.getElementById('m');
+const mOut = document.getElementById('m-out');
+mSlider.min = String(LOG_M[0]);
+mSlider.max = String(LOG_M[1]);
+const presetRow = document.getElementById('mass-presets');
+for (const p of MASS_PRESETS) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = p.label;
+  btn.dataset.m = String(p.m);
+  btn.addEventListener('click', () => setMass(p.m));
+  presetRow.append(btn);
+}
+function setMass(m) {
+  // keep away from the critical mass itself, where the universe neither bounces nor begins (Einstein static)
+  if (Math.abs(m / M.M_CRIT - 1) < 0.01) m = M.M_CRIT * (m < M.M_CRIT ? 0.99 : 1.01);
+  const U = M.massUniverse(m);
+  store.set({ m, u: U.today ?? Math.max(U.uMin, 1) });
+}
+mSlider.addEventListener('input', () => setMass(10 ** Number(mSlider.value)));
+
+for (const input of document.querySelectorAll('input[name=mode]')) {
+  input.addEventListener('change', () => {
+    const mode = input.value;
+    const U = mode === 'mass' ? M.massUniverse(store.state.m) : M.framework;
+    store.set({ mode, u: U.today ?? Math.max(U.uMin, 1) });
+  });
+}
+
+// ---- global controls: time, H0 preset, reading of alpha
 const tau = document.getElementById('tau');
 const tauOut = document.getElementById('tau-out');
-tau.min = String(U_RANGE[0]);
-tau.max = String(U_RANGE[1]);
 tau.addEventListener('input', () => store.set({ u: Number(tau.value) }));
-document.getElementById('now').addEventListener('click', () => store.set({ u: NOW }));
-document.getElementById('bounce').addEventListener('click', () => store.set({ u: 0 }));
+document.getElementById('now').addEventListener('click', () => {
+  const t = store.universe().today;
+  if (t !== null) store.set({ u: t });
+});
+const startBtn = document.getElementById('bounce');
+startBtn.addEventListener('click', () => store.set({ u: store.universe().branch === 'bang' ? 0.002 : 0 }));
 
 const play = document.getElementById('play');
 let raf = 0;
@@ -41,8 +92,9 @@ let last = 0;
 const step = (t) => {
   const dt = last ? (t - last) / 1000 : 0;
   last = t;
+  const U = store.universe();
   let u = store.state.u + dt * 0.6;
-  if (u > U_RANGE[1]) u = U_RANGE[0];
+  if (u > U.uMax) u = U.uMin;
   store.set({ u });
   raf = requestAnimationFrame(step);
 };
@@ -59,30 +111,56 @@ play.addEventListener('click', () => {
 for (const input of document.querySelectorAll('input[name=preset]')) {
   input.addEventListener('change', () => store.set({ preset: input.value }));
 }
+for (const input of document.querySelectorAll('input[name=reading]')) {
+  input.addEventListener('change', () => store.set({ reading: input.value }));
+}
 for (const input of document.querySelectorAll('input[name=k]')) {
   input.addEventListener('change', () => store.set({ k: Number(input.value) }));
 }
 
 const globals = document.getElementById('globals');
 store.on(() => {
-  const { u } = store.state;
+  const { u, mode, m } = store.state;
+  const U = store.universe();
   const sc = store.scales();
+  const mass = mode === 'mass';
+  document.body.dataset.mode = mode;
+  massBox.hidden = !mass;
+  for (const r of document.querySelectorAll('input[name=reading]')) {
+    r.disabled = mass;
+    r.checked = r.value === store.reading();
+  }
+  tau.min = String(U.uMin);
+  tau.max = String(U.uMax);
+  tau.step = '0.002';
   tau.value = String(u);
-  tauOut.innerHTML = `ατ/c = ${fix(u, 3)} &nbsp;·&nbsp; τ = ${fix(u * sc.hubbleTimeGyr, 4)} Gyr`;
+  const since = U.branch === 'bang' ? 'since the Big Bang' : 'from the bounce';
+  tauOut.innerHTML = `αt/c = ${fix(u, 3)} &nbsp;·&nbsp; ${fix(u * sc.hubbleTimeGyr, 4)} Gyr ${since}`;
+  startBtn.textContent = U.branch === 'bang' ? 'Big Bang' : 'Bounce';
+  document.getElementById('now').disabled = U.today === null;
+  if (mass) {
+    mSlider.value = String(m > 0 ? Math.log10(m) : LOG_M[0]);
+    const mTot = 2 * Math.PI ** 2 * m * sc.rhoLambda * sc.L ** 3;
+    mOut.innerHTML = `m = ${m === 0 ? '0' : sci(m)} &nbsp;·&nbsp; ${
+      U.branch === 'bang' ? 'Big Bang' : 'bounce'
+    } &nbsp;·&nbsp; total mass ${m === 0 ? '0' : `${sci(mTot)} kg`} <span class="eq">(52)–(53)</span>`;
+    for (const b of presetRow.children) b.setAttribute('aria-pressed', String(Math.abs(Number(b.dataset.m) - m) < 1e-9));
+  }
   globals.innerHTML = `
-    <div><dt>α = cH₀ <span class="eq">(19)</span></dt><dd>${fix(sc.alpha * 1e10, 4)} × 10⁻¹⁰ m/s²</dd></div>
-    <div><dt>L = c/H₀ <span class="eq">(19)</span></dt><dd>${fix(sc.LGly, 4)} Gly</dd></div>
-    <div><dt>Λ = 3/L² <span class="eq">(31)</span></dt><dd>${fix(sc.Lambda * 1e52, 4)} × 10⁻⁵² m⁻²</dd></div>
-    <div><dt>T <span class="eq">(36)</span></dt><dd>${fix(sc.T * 1e30, 4)} × 10⁻³⁰ K</dd></div>`;
+    <div><dt>α = cH∞ <span class="eq">${store.reading() === '19' ? '(19)' : '(19′)'}</span></dt><dd>${fix(sc.alpha * 1e10, 4)} × 10⁻¹⁰ m/s²</dd></div>
+    <div><dt>L = c/H∞</dt><dd>${fix(sc.LGly, 4)} Gly</dd></div>
+    <div><dt>H∞</dt><dd>${fix(sc.HinfKms, 4)} km/s/Mpc</dd></div>
+    <div><dt>T = ħα/2πck<sub>B</sub> <span class="eq">(48)</span></dt><dd>${fix(sc.T * 1e30, 4)} × 10⁻³⁰ K</dd></div>`;
 });
 
 mountWedge(document.getElementById('wedge'), store);
 mountHyperboloid(document.getElementById('hyperboloid'), store);
 mountCosmology(document.getElementById('cosmology'), store);
 mountLight(document.getElementById('light'), store);
+mountCompare(document.getElementById('compare'), store);
 store.set({});
 
-// redraw canvases when the colour scheme changes
+// colour scheme
 const themeBtn = document.getElementById('theme');
 themeBtn.addEventListener('click', () => {
   const root = document.documentElement;

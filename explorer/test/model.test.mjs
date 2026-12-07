@@ -8,14 +8,14 @@ const close = (a, b, rel = 1e-4) => assert.ok(Math.abs(a - b) <= rel * Math.max(
 const US = [-3, -1.2, -0.3, 0.2, 0.9, 2.5, 3.8];
 
 test('§15 numbers match the verification script', () => {
-  const p = M.scales(67.4);
+  const p = M.scales(67.4, '19');
   close(p.alpha, 6.5483e-10);
   close(p.L, 1.3725e26);
   close(p.LGly, 14.507);
   close(p.rhoLambda, 8.5329e-27);
   close(p.Lambda, 1.5926e-52);
   close(p.T, 2.6554e-30);
-  const s = M.scales(73.04);
+  const s = M.scales(73.04, '19');
   close(s.alpha, 7.0963e-10);
   close(s.T, 2.8776e-30);
   close(M.uFromOmegaKBound(0.002), 3.8, 1e-3);
@@ -86,4 +86,83 @@ test('dS2 embedding: points and light rays stay on the hyperboloid', () => {
       }
     }
   }
+});
+
+test("(19'): alpha = c H0 sqrt(Omega_Lambda)", () => {
+  const s = M.scales(67.4);
+  close(s.alpha, 5.4351e-10);
+  close(s.LGly, 17.479);
+  close(s.HinfKms, 67.4 * Math.sqrt(0.6889), 1e-9);
+});
+
+test('§17: m = 0 reproduces the framework', () => {
+  const U = M.massUniverse(0);
+  assert.equal(U.branch, 'bounce');
+  for (const u of [-2, 0, 1, 3]) {
+    close(U.a(u), Math.cosh(u), 1e-6);
+    close(U.T(u) + 10, Math.sinh(u) + 10, 1e-6);
+    close(U.theta(u) + 10, M.theta(u) + 10, 1e-6);
+  }
+  close(U.thMax, Math.PI / 2, 1e-5);
+});
+
+test('§17 (53): bounce below m_c, Big Bang above', () => {
+  const small = M.massUniverse(0.2);
+  assert.equal(small.branch, 'bounce');
+  // bounce radius: largest root of a^3 - a + m = 0, a little below L
+  const ab = small.a(0);
+  assert.ok(Math.abs(ab ** 3 - ab + 0.2) < 1e-9 && ab < 1);
+  assert.equal(small.today, null);
+  const big = M.massUniverse(2);
+  assert.equal(big.branch, 'bang');
+  assert.ok(big.a(1e-4) < 0.05);
+});
+
+test('§17 (52) and (55): Friedmann holds on the table; a5 vanishes at the switch and tends to 1', () => {
+  const U = M.massUniverse(2);
+  for (const u of [0.3, 1, 2.5]) {
+    const a = U.a(u);
+    close(U.ad(u) ** 2, a * a + 2 / a - 1, 1e-5); // table rows are linearly interpolated
+    // numerical derivative of the tabulated a agrees with a' from (52)
+    close((U.a(u + 0.02) - U.a(u - 0.02)) / 0.04, U.ad(u), 2e-3);
+    // dT/du = sqrt(a^2 + m/a)  (50), (54)
+    close((U.T(u + 0.02) - U.T(u - 0.02)) / 0.04, Math.sqrt(a * a + 2 / a), 2e-3);
+  }
+  assert.ok(Math.abs(U.a5(U.uAcc)) < 1e-3);
+  assert.ok(U.a5(0.05) < 0 && U.a5(3) > 0);
+  close(U.a5(5.9), 1, 1e-3);
+});
+
+test('§17 (56): late-time hug onto H_L shifted by delta', () => {
+  for (const m of [0.5, 2, M.OUR_M]) {
+    const U = M.massUniverse(m);
+    const u = 5.5;
+    const [x, t] = U.profile(u);
+    close((t - U.delta) ** 2 - x * x, -1, 1e-3);
+  }
+  close(M.massUniverse(2).delta, 0.56002079, 1e-5);
+});
+
+test('§17 (57): our universe: age 13.83 Gyr, z_acc 0.64, H0 = H_inf/sqrt(Omega_L)', () => {
+  const U = M.massUniverse(M.OUR_M);
+  close(M.OUR_M, 2905.468, 1e-6);
+  const s = M.scales(67.4);
+  close(U.today * s.hubbleTimeGyr, 13.828, 1e-3);
+  close(U.a(U.today), 18.5594, 1e-4);
+  close(U.a(U.today) / U.aAcc - 1, 0.6387, 1e-3);
+  close(U.H(U.today), M.H0_OVER_HINF, 1e-5);
+});
+
+test('light on any closed universe: framework functions agree, inverse pairs hold', () => {
+  for (const [chi, u] of [[0.3, -0.5], [0.1, 2]]) {
+    const a1 = M.arrival(chi, u);
+    const a2 = M.arrivalIn(M.framework, chi, u);
+    close(a1.u, a2.u, 1e-9);
+  }
+  const U = M.massUniverse(M.OUR_M);
+  const now = U.today;
+  const em = M.emissionIn(U, 0.02, now);
+  close(M.arrivalIn(U, 0.02, em.u).u, now, 1e-6);
+  assert.equal(M.arrivalIn(U, M.eventHorizonChiIn(U, now) + 1e-6, now), null);
+  close(M.lastContactIn(U, 0.05) + 0, U.uOfTheta(U.thMax - 0.05), 1e-12);
 });

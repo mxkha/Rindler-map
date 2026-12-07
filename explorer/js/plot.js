@@ -41,6 +41,7 @@ export function palette() {
     grid: v('--grid'),
     accent: v('--accent'),
     second: v('--second'),
+    mass: v('--mass'),
     light: v('--light'),
     horizon: v('--horizon'),
     warn: v('--warn'),

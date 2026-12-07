@@ -1,10 +1,8 @@
-// Panel 4: the light-journey planner on the conformal (Penrose) diagram of (13).
-// Conformal time theta = atan(sinh u) and comoving angle chi in [0, pi]: light moves at 45 degrees.
-// The observer sits at chi = 0. Eqs. (13), (17), (42) and §15.
+// Panel 4: the light-journey planner on the conformal (Penrose) diagram of the selected closed universe.
+// Conformal time theta = integral of dt/a (= atan(sinh u) for the framework) and comoving angle chi in [0, pi]:
+// light moves at 45 degrees. The observer sits at chi = 0. Eqs. (13), (17), (42), §15 and §17.
 import * as M from '../model.js';
 import { dot, fix, frame, line, makeCanvas, palette, text } from '../plot.js';
-
-const HALF_PI = Math.PI / 2;
 
 export function mountLight(root, store) {
   const canvas = root.querySelector('canvas');
@@ -25,7 +23,7 @@ export function mountLight(root, store) {
   dist.addEventListener('change', () => {
     const d = Number(dist.value);
     if (!(d > 0)) return;
-    const chi = d / (store.scales().LGly * M.b(store.state.u));
+    const chi = d / (store.scales().LGly * store.universe().a(store.state.u));
     store.set({ chi: Math.min(Math.PI, chi) });
   });
   canvas.addEventListener('click', (e) => {
@@ -36,52 +34,68 @@ export function mountLight(root, store) {
   });
 
   const window_ = () => {
-    const thNow = M.theta(store.state.u);
-    if (zoom === 'all') return { x0: 0, x1: Math.PI, y0: -HALF_PI, y1: HALF_PI };
+    const U = store.universe();
+    const thNow = U.theta(store.state.u);
+    // everything the observer can ever exchange light with fits in chi <= thMax - thMin
+    const full = Math.min(Math.PI, U.thMax - U.thMin);
+    if (zoom === 'all') return { x0: 0, x1: full, y0: U.thMin, y1: U.thMax };
     // a square window touching the top edge, big enough to show the galaxy and the event horizon
-    const span = Math.min(Math.PI, Math.max(0.02, 2.2 * Math.max(HALF_PI - thNow, store.state.chi)));
-    const y1 = Math.min(HALF_PI, thNow + span * 0.45);
-    return { x0: 0, x1: span, y0: y1 - span, y1 };
+    const span = Math.min(full, Math.max(0.002, 2.2 * Math.max(U.thMax - thNow, store.state.chi)));
+    const y1 = Math.min(U.thMax, thNow + span * 0.45);
+    return { x0: 0, x1: span, y0: Math.max(U.thMin, y1 - span), y1 };
   };
 
   const view = makeCanvas(canvas, (ctx, w, h) => {
     const C = palette();
+    const U = store.universe();
+    const mass = U.kind === 'mass';
+    const own = mass ? C.mass : C.accent;
     const { u, chi } = store.state;
-    const thNow = M.theta(u);
+    const thNow = U.theta(u);
+    const { thMin, thMax } = U;
     const win = window_();
     const pad = { l: 12, r: 52, t: 14, b: 22 };
     const side = Math.min(w - pad.l - pad.r, h - pad.t - pad.b);
-    const sx = (side * (win.x1 - win.x0)) / Math.max(win.x1 - win.x0, win.y1 - win.y0);
-    const sy = (side * (win.y1 - win.y0)) / Math.max(win.x1 - win.x0, win.y1 - win.y0);
+    const big = Math.max(win.x1 - win.x0, win.y1 - win.y0);
+    const sx = (side * (win.x1 - win.x0)) / big;
+    const sy = (side * (win.y1 - win.y0)) / big;
     F = frame(win.x0, win.x1, win.y0, win.y1, pad.l, pad.l + sx, pad.t, pad.t + sy);
     ctx.save();
     ctx.beginPath();
     ctx.rect(F.px0, F.py0, F.px1 - F.px0, F.py1 - F.py0);
     ctx.clip();
 
-    // the spacetime itself: chi in [0, pi], theta in (-pi/2, pi/2)
+    // the spacetime itself: chi in [0, pi], theta in (thMin, thMax)
     ctx.fillStyle = C.grid;
-    ctx.fillRect(F.X(0), F.Y(HALF_PI), F.X(Math.PI) - F.X(0), F.Y(-HALF_PI) - F.Y(HALF_PI));
+    ctx.fillRect(F.X(0), F.Y(thMax), F.X(Math.PI) - F.X(0), F.Y(thMin) - F.Y(thMax));
 
-    // constant-tau slices, labelled in Gyr
+    // constant-time slices, labelled in Gyr; only where labels have room
     const hub = store.scales().hubbleTimeGyr;
+    const uTicks = mass
+      ? Array.from({ length: 121 }, (_, i) => U.uMin + i * 0.05).filter((x) => x > U.uMin)
+      : [-6, -4, -3, -2, -1, 0, 1, 2, 3, 3.5, 4, 4.5, 5, 6, 7];
+    const shown = [];
+    let lastY = -Infinity;
+    for (const ut of [...uTicks].reverse()) {
+      const th = U.theta(ut);
+      if (th < win.y0 || th > win.y1) continue;
+      const y = F.Y(th);
+      if (y - lastY < 13) continue; // labels crowd where theta flattens out
+      shown.push([ut, y]);
+      lastY = y;
+    }
     ctx.strokeStyle = C.faint;
     ctx.lineWidth = 1;
-    const uTicks = [-6, -4, -3, -2, -1, 0, 1, 2, 3, 3.5, 4, 4.5, 5, 6, 7];
-    for (const ut of uTicks) {
-      const th = M.theta(ut);
-      if (th < win.y0 || th > win.y1) continue;
-      line(ctx, F.X(0), F.Y(th), F.X(Math.PI), F.Y(th));
-    }
+    for (const [, y] of shown) line(ctx, F.X(0), y, F.X(Math.PI), y);
 
-    // event horizon: chi + theta = pi/2
+    // event horizon: chi + theta = thMax
     ctx.strokeStyle = C.horizon;
     ctx.lineWidth = 2;
-    line(ctx, F.X(0), F.Y(HALF_PI), F.X(Math.PI), F.Y(-HALF_PI));
+    line(ctx, F.X(0), F.Y(thMax), F.X(thMax - thMin), F.Y(thMin));
     // past light cone of "now": chi = theta_now - theta
     ctx.strokeStyle = C.light;
     ctx.setLineDash([5, 4]);
-    line(ctx, F.X(0), F.Y(thNow), F.X(thNow + HALF_PI), F.Y(-HALF_PI));
+    line(ctx, F.X(0), F.Y(thNow), F.X(thNow - thMin), F.Y(thMin));
     ctx.setLineDash([]);
     // now slice
     ctx.strokeStyle = C.second;
@@ -91,76 +105,77 @@ export function mountLight(root, store) {
     // the galaxy's worldline
     ctx.strokeStyle = C.second;
     ctx.lineWidth = 2.5;
-    line(ctx, F.X(chi), F.Y(-HALF_PI), F.X(chi), F.Y(HALF_PI));
+    line(ctx, F.X(chi), F.Y(thMin), F.X(chi), F.Y(thMax));
     // light from it reaching us now
-    const em = M.emission(chi, u);
+    const em = M.emissionIn(U, chi, u);
     ctx.strokeStyle = C.light;
     ctx.lineWidth = 2.5;
     if (em) {
-      line(ctx, F.X(chi), F.Y(M.theta(em.u)), F.X(0), F.Y(thNow));
-      dot(ctx, F.X(chi), F.Y(M.theta(em.u)), 4, C.light);
+      line(ctx, F.X(chi), F.Y(thNow - chi), F.X(0), F.Y(thNow));
+      dot(ctx, F.X(chi), F.Y(thNow - chi), 4, C.light);
     }
     // a signal we send now
     const thArr = thNow + chi;
-    line(ctx, F.X(0), F.Y(thNow), F.X(Math.min(chi, HALF_PI - thNow)), F.Y(Math.min(thArr, HALF_PI)));
-    if (thArr < HALF_PI) dot(ctx, F.X(chi), F.Y(thArr), 4, C.light);
+    line(ctx, F.X(0), F.Y(thNow), F.X(Math.min(chi, thMax - thNow)), F.Y(Math.min(thArr, thMax)));
+    if (thArr < thMax) dot(ctx, F.X(chi), F.Y(thArr), 4, C.light);
 
     // observer
-    ctx.strokeStyle = C.accent;
+    ctx.strokeStyle = own;
     ctx.lineWidth = 4;
-    line(ctx, F.X(0), F.Y(-HALF_PI), F.X(0), F.Y(HALF_PI));
-    dot(ctx, F.X(0), F.Y(thNow), 5.5, C.accent);
+    line(ctx, F.X(0), F.Y(thMin), F.X(0), F.Y(thMax));
+    dot(ctx, F.X(0), F.Y(thNow), 5.5, own);
     ctx.restore();
 
-    // labels outside the clip
-    let lastY = -Infinity;
-    for (const ut of [...uTicks].reverse()) {
-      const th = M.theta(ut);
-      if (th < win.y0 || th > win.y1) continue;
-      const y = F.Y(th);
-      if (y - lastY < 12) continue; // labels crowd where theta flattens out
-      text(ctx, `${fix(ut * hub, 3)} Gyr`, F.px1 + 4, y + 4, { color: C.muted, size: 10 });
-      lastY = y;
+    for (const [ut, y] of shown) text(ctx, `${fix(ut * hub, 3)} Gyr`, F.px1 + 4, y + 4, { color: C.muted, size: 10 });
+    if (win.y1 >= thMax - 1e-9) text(ctx, 't → +∞', F.px0 + 4, F.py0 - 3, { color: C.muted, size: 10 });
+    if (U.branch === 'bang' && win.y0 <= thMin + 1e-9) {
+      ctx.fillStyle = C.mass;
+      ctx.fillRect(F.px0, F.py1 - 2, F.px1 - F.px0, 3);
+      text(ctx, 'Big Bang', F.px1 - 4, F.py1 - 6, { color: C.mass, size: 10, align: 'right' });
     }
-    if (win.y1 >= HALF_PI - 1e-9) text(ctx, 'τ → +∞', F.px0 + 4, F.py0 - 3, { color: C.muted, size: 10 });
     text(ctx, `χ: 0 → ${fix(win.x1, 3)}`, F.px0, F.py1 + 15, { color: C.muted, size: 10 });
   });
 
   const update = () => {
-    const { u, chi } = store.state;
+    const U = store.universe();
+    const { u } = store.state;
+    const chi = Math.min(store.state.chi, Math.PI);
     const sc = store.scales();
     const hub = sc.hubbleTimeGyr;
+    const t = U.branch === 'bang' ? 't' : 'τ';
     const gyr = (uu) => `${fix(uu * hub, 4)} Gyr`;
-    const dNow = M.properDistance(chi, u) * sc.LGly;
+    const dNow = U.a(u) * chi * sc.LGly;
     if (document.activeElement !== dist) dist.value = fix(dNow, 4);
-    const em = M.emission(chi, u);
-    const arr = M.arrival(chi, u);
-    const last = M.lastContact(chi);
-    const ehChi = M.eventHorizonChi(u);
+    const em = M.emissionIn(U, chi, u);
+    const arr = M.arrivalIn(U, chi, u);
+    const last = M.lastContactIn(U, chi);
+    const ehChi = M.eventHorizonChiIn(U, u);
+    const shift = (z) =>
+      Math.abs(z) < 5e-4 ? 'No measurable shift' : z > 0 ? `Redshift z = ${fix(z, 3)}` : `Blueshift: 1 + z = ${fix(1 + z, 3)}`;
     const rows = [];
     rows.push(
       em
-        ? `<li><b>Light arriving now</b> left at τ = ${gyr(em.u)} (${fix((u - em.u) * hub, 3)} Gyr ago), from ${fix(M.properDistance(chi, em.u) * sc.LGly, 3)} Gly away then. ${Math.abs(em.z) < 5e-4 ? 'No measurable shift' : em.z > 0 ? `Redshift z = ${fix(em.z, 3)}` : `Blueshift: 1 + z = ${fix(1 + em.z, 3)}`}.</li>`
+        ? `<li><b>Light arriving now</b> left at ${t} = ${gyr(em.u)} (${fix((u - em.u) * hub, 3)} Gyr ago), from ${fix(U.a(em.u) * chi * sc.LGly, 3)} Gly away then. ${shift(em.z)}.</li>`
         : `<li><b>No light from it has reached us yet</b>: it is beyond the particle horizon.</li>`,
     );
     rows.push(
       arr
-        ? `<li><b>A signal sent now</b> arrives at τ = ${gyr(arr.u)}, after ${fix((arr.u - u) * hub, 3)} Gyr.</li>`
+        ? `<li><b>A signal sent now</b> arrives at ${t} = ${gyr(arr.u)}, after ${fix((arr.u - u) * hub, 3)} Gyr.</li>`
         : `<li><b>A signal sent now never arrives.</b> The galaxy is beyond our event horizon.</li>`,
     );
     rows.push(
       last === null
-        ? `<li><b>No signal ever gets through</b>: this is the antipode, χ = π.</li>`
+        ? `<li><b>No signal ever gets through</b> in either direction.</li>`
         : last > u
-          ? `<li><b>Last chance to send:</b> τ = ${gyr(last)}, ${fix((last - u) * hub, 3)} Gyr from now.</li>`
-          : `<li><b>Last chance to send</b> passed ${fix((u - last) * hub, 3)} Gyr ago (τ = ${gyr(last)}).</li>`,
+          ? `<li><b>Last chance to send:</b> ${t} = ${gyr(last)}, ${fix((last - u) * hub, 3)} Gyr from now.</li>`
+          : `<li><b>Last chance to send</b> passed ${fix((u - last) * hub, 3)} Gyr ago (${t} = ${gyr(last)}).</li>`,
     );
-    const v = M.recession(chi, u);
+    const v = U.ad(u) * chi;
     rows.push(`<li><b>Receding at</b> ${fix(v, 3)} c${v > 1 ? ' — faster than light, which expansion allows' : ''}.</li>`);
     out.innerHTML = `<ul class="journey">${rows.join('')}</ul>
       <dl class="readout">
-        <div><dt>event horizon now</dt><dd>${fix(M.properDistance(ehChi, u) * sc.LGly, 4)} Gly <span class="eq">→ L = ${fix(sc.LGly, 4)} Gly</span></dd></div>
-        <div><dt>comoving angle χ</dt><dd>${fix(chi, 3)} rad</dd></div>
+        <div><dt>event horizon now</dt><dd>${fix(U.a(u) * ehChi * sc.LGly, 4)} Gly <span class="eq">→ L = ${fix(sc.LGly, 4)} Gly</span></dd></div>
+        <div><dt>comoving angle χ</dt><dd>${fix(chi, 4)} rad</dd></div>
       </dl>`;
     view.redraw();
   };

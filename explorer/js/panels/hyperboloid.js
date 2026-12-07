@@ -89,6 +89,10 @@ export function mountHyperboloid(root, store) {
     // comoving worldlines
     for (let k = 1; k < 16; k++) polyline(meridian((k * Math.PI) / 8), C.faint, 1);
 
+    if (store.state.mode === 'mass') {
+      drawMass(store.mass(), u, polyline, proj, ctx, C, w, h);
+      return;
+    }
     // the observer's horizons are straight lines on the surface: cT = +-X, Y = +-L
     const hz = (sign, ySide) => {
       const pts = [];
@@ -129,11 +133,58 @@ export function mountHyperboloid(root, store) {
 
   const update = () => {
     const { u } = store.state;
-    out.innerHTML = `
+    if (store.state.mode === 'mass') {
+      const U = store.mass();
+      out.innerHTML = `
+      <div class="m"><dt>circumference now <span class="eq">(50)</span></dt><dd>2π a = 2π·${fix(U.a(u), 4)} L</dd></div>
+      <div class="m"><dt>5D time now <span class="eq">(50)</span></dt><dd>cT = ${fix(U.T(u), 4)} L</dd></div>`;
+    } else {
+      out.innerHTML = `
       <div><dt>circumference now <span class="eq">(12)</span></dt><dd>2π b = 2π·${fix(M.b(u), 4)} L</dd></div>
       <div><dt>light flashes</dt><dd>${flashes.length ? flashes.map((f) => fix(f, 2)).join(', ') : 'none — press Flash'}</dd></div>`;
+    }
     view.redraw();
   };
   store.on(update);
   update();
+}
+
+/** §17: the universe with mass as a surface of revolution, |X| = a(t), cT from (50), drawn in the same box. */
+function drawMass(U, u, polyline, proj, ctx, C, w, h) {
+  const R = Math.cosh(U_MAX);
+  const inBox = (uu) => U.a(uu) <= R && Math.abs(U.T(uu)) <= T_MAX;
+  // parameter range that fits the box
+  const us = [];
+  for (let i = 0; i <= 800; i++) {
+    const uu = U.uMin + ((6 - U.uMin) * i) / 800;
+    if (inBox(uu)) us.push(uu);
+  }
+  if (!us.length) return;
+  const pt = (uu, phi) => [U.T(uu), U.a(uu) * Math.cos(phi), U.a(uu) * Math.sin(phi)];
+  // rings at evenly spaced 5D times
+  const tLo = U.T(us[0]);
+  const tHi = U.T(us[us.length - 1]);
+  for (let k = 0; k <= 8; k++) {
+    const target = tLo + ((tHi - tLo) * k) / 8;
+    const uu = us.reduce((best, x) => (Math.abs(U.T(x) - target) < Math.abs(U.T(best) - target) ? x : best), us[0]);
+    polyline(Array.from({ length: 73 }, (_, i) => pt(uu, (2 * Math.PI * i) / 72)), C.mass, 1);
+  }
+  for (let k = 0; k < 16; k++) {
+    const phi = (k * Math.PI) / 8;
+    polyline(us.filter((_, i) => i % 4 === 0).map((uu) => pt(uu, phi)), C.mass, k === 0 ? 3 : 1);
+  }
+  if (inBox(u)) {
+    polyline(Array.from({ length: 73 }, (_, i) => pt(u, (2 * Math.PI * i) / 72)), C.second, 2.5);
+    const q = proj(pt(u, 0));
+    ctx.fillStyle = C.mass;
+    ctx.beginPath();
+    ctx.arc(q[0], q[1], 5.5, 0, 2 * Math.PI);
+    ctx.fill();
+  } else {
+    text(ctx, `now: radius ${fix(U.a(u), 3)} L, beyond the drawn range`, 10, h - 10, { color: C.muted });
+  }
+  if (U.branch === 'bang') {
+    const q = proj([0, 0, 0]);
+    text(ctx, 'Big Bang', q[0] + 8, q[1] + 14, { color: C.mass });
+  }
 }

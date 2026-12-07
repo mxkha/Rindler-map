@@ -1,8 +1,8 @@
 // The derivation (derivation/rindler-to-flrw.md) as functions. Pure: no DOM.
 //
 // Everything is in the dimensionless time u = alpha*tau/c (= eta of eq. 4), and
-// lengths in units of L = c^2/alpha. Under the identification (19), alpha = c*H0,
-// so u = H0*tau and L = c/H0; SI values come from scales(H0).
+// lengths in units of L = c^2/alpha, so alpha = c*H_inf, u = H_inf*tau and L = c/H_inf.
+// SI values come from scales(H0, reading), with H_inf = H0 (19) or H0*sqrt(Omega_Lambda) (19').
 
 export const C = 299792458; // m/s
 export const G = 6.6743e-11; // m^3 kg^-1 s^-2
@@ -17,19 +17,29 @@ export const PRESETS = {
   shoes: { label: 'SH0ES 2022', H0: 73.04 },
 };
 
-/** SI scales for a Hubble constant in km/s/Mpc, via alpha = c*H0 (19). */
-export function scales(H0kms) {
+// §17: Planck-like densities for a slightly closed universe
+export const OMEGA_L = 0.6889;
+export const OMEGA_K = -0.002;
+
+/** Which reading of alpha: (19) alpha = c H0, or (19') alpha = c H0 sqrt(Omega_Lambda). */
+export const READINGS = { '19': 'α = cH₀  (19)', "19'": 'α = cH₀√Ω_Λ  (19′)' };
+
+/** SI scales for a Hubble constant in km/s/Mpc, with alpha = c H_inf and H_inf from the chosen reading. */
+export function scales(H0kms, reading = "19'") {
   const H0 = (H0kms * 1e3) / MPC;
-  const L = C / H0;
+  const Hinf = reading === '19' ? H0 : H0 * Math.sqrt(OMEGA_L); // (19) or (19')
+  const L = C / Hinf;
   return {
     H0,
-    alpha: C * H0, // (19)
-    L, // (19)
+    Hinf,
+    HinfKms: (Hinf * MPC) / 1e3,
+    alpha: C * Hinf, // (19), (19')
+    L,
     LGly: L / LY / 1e9,
-    hubbleTimeGyr: 1 / H0 / GYR, // c/alpha: one unit of u, in Gyr
-    rhoLambda: (3 * H0 * H0) / (8 * Math.PI * G), // (31)
+    hubbleTimeGyr: 1 / Hinf / GYR, // c/alpha: one unit of u, in Gyr
+    rhoLambda: (3 * Hinf * Hinf) / (8 * Math.PI * G), // (31)
     Lambda: 3 / (L * L), // (31)
-    T: (HBAR * H0) / (2 * Math.PI * KB), // (36)
+    T: (HBAR * Hinf) / (2 * Math.PI * KB), // (36), (48)
   };
 }
 
@@ -106,3 +116,200 @@ export function dS2Rays(u, phi) {
     uh.map((v, i) => v - e[i]),
   ];
 }
+
+// =====================================================================================
+// §17: the framework with mass. a'^2 = a^2 + m/a - 1 in units of L and c/alpha (52).
+
+export const M_CRIT = 2 / (3 * Math.sqrt(3)); // (53)
+/** m of the Planck-like closed universe of (57). */
+export const OUR_M = (() => {
+  const om = 1 - OMEGA_L - OMEGA_K;
+  const a0 = Math.sqrt(OMEGA_L / Math.abs(OMEGA_K));
+  return (om * a0 ** 3) / OMEGA_L;
+})();
+/** Today's measured rate in units of H_inf (57). */
+export const H0_OVER_HINF = 1 / Math.sqrt(OMEGA_L);
+
+const rk4 = (f, x, y, h) => {
+  const k1 = f(x, y);
+  const k2 = f(x + h / 2, y.map((v, i) => v + (h / 2) * k1[i]));
+  const k3 = f(x + h / 2, y.map((v, i) => v + (h / 2) * k2[i]));
+  const k4 = f(x + h, y.map((v, i) => v + h * k3[i]));
+  return y.map((v, i) => v + (h / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+};
+
+/** Index i with xs[i] <= x < xs[i+1] in an increasing array (clamped). */
+function bracket(xs, x) {
+  let lo = 0;
+  let hi = xs.length - 1;
+  if (x <= xs[0]) return 0;
+  if (x >= xs[hi]) return hi - 1;
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >> 1;
+    if (xs[mid] <= x) lo = mid;
+    else hi = mid;
+  }
+  return lo;
+}
+const lerp = (xs, ys, x) => {
+  const i = bracket(xs, x);
+  const t = (x - xs[i]) / (xs[i + 1] - xs[i]);
+  return ys[i] + t * (ys[i + 1] - ys[i]);
+};
+
+/** Tabulate the closed Lambda + dust universe with mass parameter m. */
+function tabulate(m) {
+  const g = (a) => a * a + m / a;
+  const U = [];
+  const A = [];
+  const AD = [];
+  const T = [];
+  const TH = [];
+  let branch;
+  if (m > M_CRIT) {
+    // Big Bang branch: integrate in s = ln a. Start deep in the dust era: a ~ (3 sqrt(m) u / 2)^(2/3), T ~ a.
+    branch = 'bang';
+    const a0 = 1e-5 * Math.cbrt(m);
+    let y = [(2 / 3) * a0 ** 1.5 / Math.sqrt(m), a0, 2 * Math.sqrt(a0 / m)]; // u, T, theta
+    const f = (s) => {
+      const a = Math.exp(s);
+      const r = Math.sqrt(g(a) - 1);
+      return [a / r, (a * Math.sqrt(g(a))) / r, 1 / r];
+    };
+    const s1 = Math.log(3000);
+    const ds = 0.004;
+    for (let s = Math.log(a0); s <= s1; s += ds) {
+      const a = Math.exp(s);
+      U.push(y[0]);
+      A.push(a);
+      AD.push(Math.sqrt(g(a) - 1));
+      T.push(y[1]);
+      TH.push(y[2]);
+      y = rk4(f, s, y, ds);
+    }
+  } else {
+    // bounce branch (0 <= m < m_c): largest root of a^3 - a + m = 0, then integrate in u both ways
+    branch = 'bounce';
+    let ab = 1;
+    for (let i = 0; i < 50; i++) ab -= (ab ** 3 - ab + m) / (3 * ab * ab - 1);
+    const f = (u, [a, ad]) => [ad, a - m / (2 * a * a), Math.sqrt(g(a)), 1 / a];
+    const du = 0.002;
+    const fwd = [];
+    let y = [ab, 0, 0, 0];
+    for (let u = 0; u <= 8.001; u += du) {
+      fwd.push([u, ...y]);
+      y = rk4(f, u, y, du);
+    }
+    const rows = [...fwd.slice(1).reverse().map(([u, a, ad, t, th]) => [-u, a, -ad, -t, -th]), ...fwd];
+    for (const [u, a, ad, t, th] of rows) {
+      U.push(u);
+      A.push(a);
+      AD.push(ad);
+      T.push(t);
+      TH.push(th);
+    }
+  }
+  return { branch, U, A, AD, T, TH };
+}
+
+const cache = new Map();
+
+/** The closed universe with mass parameter m (52), as an object the panels can query. m = 0 is the framework. */
+export function massUniverse(m) {
+  const key = m.toPrecision(8);
+  if (cache.has(key)) return cache.get(key);
+  const { branch, U, A, AD, T, TH } = tabulate(m);
+  const n = U.length - 1;
+  const uEnd = U[n];
+  const aEnd = A[n];
+  const thMax = TH[n] + 1 / aEnd; // tail: integral of du/a with a ~ e^u
+  const delta = T[n] - aEnd + 1 / (2 * aEnd); // (56): T - a -> delta - 1/(2a)
+  const g = (a) => a * a + m / a;
+  const inTable = (u) => u <= uEnd;
+  const a = (u) => (inTable(u) ? lerp(U, A, Math.max(U[0], u)) : aEnd * Math.exp(u - uEnd));
+  const self = {
+    kind: 'mass',
+    m,
+    branch,
+    uMin: branch === 'bang' ? 0 : U[0],
+    uMax: 6,
+    thMin: branch === 'bang' ? 0 : -thMax,
+    thMax,
+    delta,
+    a,
+    ad: (u) => (inTable(u) ? lerp(U, AD, Math.max(U[0], u)) : Math.sqrt(g(a(u)) - 1)),
+    T: (u) => (inTable(u) ? lerp(U, T, Math.max(U[0], u)) : a(u) + delta - 1 / (2 * a(u))),
+    theta: (u) => (inTable(u) ? lerp(U, TH, Math.max(U[0], u)) : thMax - 1 / a(u)),
+    uOfTheta(th) {
+      if (th >= TH[n]) return uEnd + Math.log(1 / (thMax - th) / aEnd);
+      return lerp(TH, U, th);
+    },
+    H: (u) => self.ad(u) / a(u), // H / H_inf
+    a5: (u) => (a(u) - m / (2 * a(u) ** 2)) / Math.sqrt(g(a(u))), // signed, units alpha (55)
+    rhoM: (u) => m / a(u) ** 3, // rho_m / rho_Lambda
+    matterShare: (u) => m / a(u) ** 3 / (1 + m / a(u) ** 3), // rho_m / (rho_m + rho_Lambda)
+    profile: (u) => [a(u), self.T(u)], // (|X|, cT) / L, eq (50)
+  };
+  // Omega_m = (8 pi G/3) rho_m / H^2 = (m/a^3) / (H/H_inf)^2
+  self.omegaM = (u) => m / a(u) ** 3 / self.H(u) ** 2;
+  // today: H falls to the measured H0 (57); only the Big Bang branch ever expands that fast
+  self.today = null;
+  if (branch === 'bang') {
+    for (let i = 0; i < n; i++) {
+      if (AD[i] / A[i] <= H0_OVER_HINF) {
+        const h0 = AD[i - 1] / A[i - 1];
+        const h1 = AD[i] / A[i];
+        self.today = U[i - 1] + ((h0 - H0_OVER_HINF) / (h0 - h1)) * (U[i] - U[i - 1]);
+        break;
+      }
+    }
+  }
+  // the switch from slowing down to speeding up: a = (m/2)^(1/3), where a_5 = 0 (55)
+  const aAcc = Math.cbrt(m / 2);
+  self.aAcc = branch === 'bang' ? aAcc : null;
+  self.uAcc = branch === 'bang' ? lerp(A, U, aAcc) : null;
+  cache.set(key, self);
+  return self;
+}
+
+/** The framework itself in the same interface. */
+export const framework = {
+  kind: 'framework',
+  m: 0,
+  branch: 'framework',
+  uMin: -4.5,
+  uMax: 6,
+  thMin: -Math.PI / 2,
+  thMax: Math.PI / 2,
+  delta: 0,
+  a: b,
+  ad: bDot,
+  T: Math.sinh,
+  theta,
+  uOfTheta,
+  H,
+  a5: () => 1,
+  rhoM: () => 0,
+  matterShare: () => 0,
+  omegaM: () => 0,
+  profile: (u) => [Math.cosh(u), Math.sinh(u)],
+  today: uFromOmegaKBound(0.002),
+  aAcc: null,
+  uAcc: null,
+};
+
+// ---- light on any closed universe: conformal time theta = integral of du/a; light moves at 45 degrees in (chi, theta)
+export function emissionIn(Uv, chi, uNow) {
+  const th = Uv.theta(uNow) - chi;
+  if (th <= Uv.thMin) return null;
+  const uE = Uv.uOfTheta(th);
+  return { u: uE, z: Uv.a(uNow) / Uv.a(uE) - 1 };
+}
+export function arrivalIn(Uv, chi, uEmit) {
+  const th = Uv.theta(uEmit) + chi;
+  if (th >= Uv.thMax) return null;
+  const uA = Uv.uOfTheta(th);
+  return { u: uA, z: Uv.a(uA) / Uv.a(uEmit) - 1 };
+}
+export const lastContactIn = (Uv, chi) => (Uv.thMax - chi <= Uv.thMin ? null : Uv.uOfTheta(Uv.thMax - chi));
+export const eventHorizonChiIn = (Uv, u) => Uv.thMax - Uv.theta(u);
