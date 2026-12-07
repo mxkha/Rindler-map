@@ -3,8 +3,8 @@
 **A rigorous derivation with $`c`$ explicit throughout.**
 
 Every boxed result and the key intermediate steps below are recomputed symbolically from the embedding (4) by
-[`verify/verify_derivation.py`](../verify/verify_derivation.py) (32 checks). Equations (1)–(31) are the
-original derivation; §§12–15, equations (32)–(42), extend it.
+[`verify/verify_derivation.py`](../verify/verify_derivation.py) (45 checks). Equations (1)–(31) are the
+original derivation; §§12–16, equations (32)–(49), extend it.
 
 ---
 
@@ -202,8 +202,14 @@ Two consequences, both with the right dimensions:
 - $`[\alpha] = [c][H_0] = (L/T)\cdot(1/T) = L/T^2`$: an acceleration. ✓
 - $`[L] = [c/H_0] = (L/T)\cdot T = L`$: a length, the Hubble radius. ✓
 
-The Rindler radius $`\xi_0`$ thus is the Hubble radius: $`\xi_0 = c/H_0 = R_H`$. How well this identification
-fits the measured universe is assessed in §15.
+The Rindler radius $`\xi_0`$ thus is the Hubble radius: $`\xi_0 = c/H_0 = R_H`$.
+
+**Why "today" is $`\tau\to\infty`$.** The identification rests on the current understanding of the universe's
+history. Counted from the Big Bang, today, about 13.8 Gyr later, lies in the $`\Lambda`$-dominated era, where
+expansion has already settled onto its late-time behaviour. On that reading "modern day" is the late-time end of
+the history, and its expansion rate is the asymptote (18). Inside the model the reading is sharp: at the "today"
+of §15 ($`\alpha\tau/c \approx 3.8`$), $`\tanh(\alpha\tau/c) = 0.999`$, so $`H`$ is within 0.1% of $`H_\infty`$. How
+well it holds for the measured universe, which still contains matter, is assessed in §15.
 
 ## §10. Friedmann equations for the scale factor $`b(\tau)`$
 
@@ -390,17 +396,18 @@ remainder of $`\mathcal{A}`$ is tangent to $`H_L`$, orthogonal to $`N`$, and equ
 $`\alpha`$ is the acceleration needed in 5D to **stay on** $`H_L`$, set by how $`H_L`$ curves inside $`M^{1,4}`$
 (its extrinsic curvature), not a force anyone in the universe can measure with an accelerometer.
 
-**Temperature (imported result, not derived here).** A uniformly accelerated detector in flat space sees the
-Unruh temperature $`T_U = \hbar a/(2\pi c k_B)`$. Applied in $`M^{1,4}`$ to a comoving observer ($`a=\alpha`$) it
-coincides with the de Sitter (Gibbons–Hawking) temperature of (13):
+**Temperature.** A uniformly accelerated detector in flat space sees the Unruh temperature
+$`T_U = \hbar a/(2\pi c k_B)`$. Applied in $`M^{1,4}`$ to a comoving observer ($`a=\alpha`$) it coincides with the
+de Sitter (Gibbons–Hawking) temperature of (13), whose surface gravity §16 derives to be exactly $`\alpha`$:
 
 ```math
 T = \frac{\hbar\,\alpha}{2\pi c\,k_B} = \frac{\hbar H_\infty}{2\pi k_B}. \tag{36}
 ```
 
-The algebraic equality is checked. That the embedding detector and the de Sitter observer really see the same
-thermal bath, and its generalization $`T = \hbar\sqrt{a_4^2+\alpha^2}/(2\pi c k_B)`$ for accelerated observers,
-is the result of Deser & Levin, *Class. Quantum Grav.* **14** (1997) L163; it is quoted, not re-derived.
+Both sides are now derived from the geometry: the left from (15), the right from (47). What is not derived here is
+that the embedding detector and the de Sitter observer are in the *same quantum state*, so that they register
+the same thermal bath. That is quantum field theory, the result of Deser & Levin, *Class. Quantum Grav.* **14**
+(1997) L163 ([gr-qc/9706018](https://arxiv.org/abs/gr-qc/9706018)); it is quoted, not re-derived.
 
 ## §14. Why (29) is curvature-blind: the two-component reading
 
@@ -482,6 +489,92 @@ $`\alpha\tau/c > 3.80`$ (3.45), i.e. $`\tau \gtrsim 55`$ (50) Gyr after the boun
 Aside: $`\alpha/2\pi \approx 1.04\times10^{-10}`$ m/s² is close to the MOND acceleration scale
 $`a_0 \approx 1.2\times10^{-10}`$ m/s². This coincidence is well known and nothing in this derivation explains it.
 
+## §16. The horizon's surface gravity is $`\alpha`$
+
+§13 found that the comoving observer is in free fall in 4D yet uniformly accelerated in 5D. This section shows
+that the 5D acceleration is exactly the surface gravity of the observer's horizon, so the Hawking temperature of
+that horizon equals the Unruh temperature of the 5D motion.
+
+**Static coordinates from the embedding.** Pick the observer at $`\chi = 0`$, i.e. $`n^A = (1,0,0,0)`$. With
+$`f(r) \equiv 1 - r^2/L^2`$, $`0 \le r < L`$, and $`\omega`$ a unit vector on $`S^2`$, set
+
+```math
+cT = L\sqrt{f}\,\sinh\!\Big(\frac{ct_s}{L}\Big),\qquad
+X^1 = L\sqrt{f}\,\cosh\!\Big(\frac{ct_s}{L}\Big),\qquad
+X^{2,3,4} = r\,\omega. \tag{43}
+```
+
+Then $`\delta_{AB}X^AX^B - c^2T^2 = L^2(f + r^2/L^2) = L^2`$: the point lies on $`H_L`$. The induced metric is
+
+```math
+\boxed{\;ds^2 = -f(r)\,c^2\,dt_s^2 + \frac{dr^2}{f(r)} + r^2\,d\Omega_2^2,\qquad f(r) = 1 - \frac{r^2}{L^2}\;} \tag{44}
+```
+
+the static form of de Sitter space. Comparing (43) with (4) at $`\xi = L`$ gives the change of coordinates
+
+```math
+r = b(\tau)\sin\chi, \qquad \tanh\!\Big(\frac{ct_s}{L}\Big) = \frac{\tanh(\alpha\tau/c)}{\cos\chi}, \tag{45}
+```
+
+so on the observer's own worldline ($`\chi = 0`$, $`r = 0`$) static time is cosmic time: $`t_s = \tau`$.
+
+**The horizon is a 5D Rindler horizon.** The metric (44) degenerates at $`r = L`$. There $`f = 0`$ and (43) gives
+
+```math
+r = L \quad\Longleftrightarrow\quad X^1 = \pm\, cT \ \text{ on } H_L. \tag{46}
+```
+
+The observer's horizon is the Rindler horizon of the boost in the $`(cT, X^1)`$ plane, cut by $`H_L`$. Time
+translation $`t_s \to t_s + \text{const}`$ *is* that boost: by (43) it moves points along the hyperbolae
+$`(X^1)^2 - c^2T^2 = \text{const}`$.
+
+**Surface gravity.** For a static metric $`-f c^2 dt_s^2 + dr^2/f`$, the Killing horizon $`f = 0`$ has surface
+gravity $`\kappa = \tfrac{c^2}{2}\,|f'(r_h)|`$, with the Killing vector $`\partial_{t_s}`$ normalised as in (44). Here
+
+```math
+\boxed{\;\kappa = \frac{c^2}{2}\cdot\frac{2L}{L^2} = \frac{c^2}{L} = \alpha\;} \tag{47}
+```
+
+The normalisation is fixed without choice: $`g_{t_st_s} = -c^2`$ at $`r = 0`$, so $`\partial_{t_s}`$ ticks the
+proper time of the central observer, the free-falling one.
+
+**Hawking equals Unruh.** The central observer's 5D worldline is, by (43) at $`r = 0`$, the hyperbola
+$`(X^1)^2 - c^2T^2 = L^2`$: two-dimensional Rindler motion with 5D proper acceleration $`c^2/L = \alpha`$, as (15)
+already said. Hence
+
+```math
+\boxed{\;T_H = \frac{\hbar\,\kappa}{2\pi c\,k_B} = \frac{\hbar\,\alpha}{2\pi c\,k_B} = T_U\;} \tag{48}
+```
+
+The two temperatures are computed from different objects: $`T_H`$ from the 4D horizon (44)–(47), $`T_U`$ from the 5D
+worldline (15). The geometry forces them to be equal.
+
+**How this fits the equivalence principle.** For a black hole, $`\kappa`$ belongs to the observers who *hover*
+outside the horizon: it is their acceleration corrected by the redshift factor. Observers falling in feel nothing
+and do not see the Hawking temperature locally. De Sitter space is special because its central observer is both
+things at once: in free fall ($`a_4 = 0`$), and the observer whose clock ticks Killing time with no redshift
+correction ($`f(0) = 1`$). The acceleration that would otherwise be needed to hold position against the horizon
+does not vanish. It moves into the fifth dimension, where it is $`\alpha = \kappa`$.
+
+**Every hovering observer obeys the same rule.** An observer held at fixed $`r_0 < L`$ has, from (44), 4D proper
+acceleration $`a_4 = c^2 r_0/(L^2\sqrt{f})`$, and, from (43), 5D proper acceleration
+
+```math
+a_5 = \frac{\alpha}{\sqrt{f(r_0)}}, \qquad a_5^2 = a_4^2 + \alpha^2,\qquad
+\frac{\hbar\,a_5}{2\pi c\,k_B} = \frac{T_H}{\sqrt{f(r_0)}}. \tag{49}
+```
+
+The middle relation is (35). The last is the Tolman law: the local temperature of a static observer is the horizon
+temperature blueshifted by $`1/\sqrt{f}`$. So the general rule $`T = \hbar\sqrt{a_4^2 + \alpha^2}/(2\pi c k_B)`$ of
+Deser & Levin follows here from (35) and (49). Jacobson ([gr-qc/9709048](https://arxiv.org/abs/gr-qc/9709048))
+emphasises the same point: the temperature is set by the norm of the Killing field. The geometry is derived here;
+that the detector response is thermal in the appropriate quantum state is imported.
+
+**Beyond de Sitter.** The same mapping works for black holes, one dimension higher: Schwarzschild,
+Reissner–Nordström and Schwarzschild–(anti-)de Sitter embed in flat 6D (or 7D) spaces, where their Hawking
+temperatures become Unruh temperatures. See Deser & Levin, *Phys. Rev. D* **59** (1999) 064004
+([hep-th/9809159](https://arxiv.org/abs/hep-th/9809159)). This derivation covers only the de Sitter case.
+
 ---
 
 ## What was assumed, what was derived
@@ -497,6 +590,8 @@ $`a_0 \approx 1.2\times10^{-10}`$ m/s². This coincidence is well known and noth
 - The density and pressure (24), (28), the curvature-blind relation (29), its explanation as a $`w=-1/3`$
   component (37)–(38), and the energy conditions (39)–(41).
 - $`\Omega_k(\tau)`$ (42).
+- The static form (44), its link to cosmic time (45), the horizon as a 5D Rindler horizon (46), the surface
+  gravity $`\kappa = \alpha`$ (47), the equality $`T_H = T_U`$ (48), and the Tolman law from the 5D acceleration (49).
 
 **Assumed:**
 
@@ -506,7 +601,9 @@ $`a_0 \approx 1.2\times10^{-10}`$ m/s². This coincidence is well known and noth
 
 **Imported, not derived here:**
 
-- The Unruh and Gibbons–Hawking temperatures and their agreement in (36) (Deser & Levin 1997).
+- The temperature formulas $`T_U = \hbar a/(2\pi c k_B)`$ and $`T_H = \hbar\kappa/(2\pi c k_B)`$, and the fact that
+  the 4D and 5D detectors share one quantum state, so that (36) and (48) describe the same thermal bath
+  (Deser & Levin 1997, 1999).
 - Observational values: $`H_0`$, $`\Omega_\Lambda`$, $`\Omega_k`$ (Planck 2018; SH0ES 2022) and CODATA 2018 constants.
 
 **Not claimed:**

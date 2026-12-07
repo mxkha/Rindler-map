@@ -8,8 +8,8 @@ an interactive explorer of the geometry.
 
 | Path | What it is |
 |---|---|
-| [`derivation/rindler-to-flrw.md`](derivation/rindler-to-flrw.md) | The derivation: from $`M^{1,4}`$ to the closed FLRW metric $`ds^2 = -c^2d\tau^2 + L^2\cosh^2(c\tau/L)\,d\Omega_3^2`$, its Friedmann content for any $`k`$, and its contact with observation. Equations (1)–(42). |
-| [`verify/verify_derivation.py`](verify/verify_derivation.py) | Recomputes the boxed results and key steps symbolically from the embedding alone (32 checks), and prints the numbers in §15. |
+| [`derivation/rindler-to-flrw.md`](derivation/rindler-to-flrw.md) | The derivation: from $`M^{1,4}`$ to the closed FLRW metric $`ds^2 = -c^2d\tau^2 + L^2\cosh^2(c\tau/L)\,d\Omega_3^2`$, its Friedmann content for any $`k`$, and its contact with observation. Equations (1)–(49). |
+| [`verify/verify_derivation.py`](verify/verify_derivation.py) | Recomputes the boxed results and key steps symbolically from the embedding alone (45 checks), and prints the numbers in §15. |
 | [`explorer/`](explorer/) | The interactive explorer: four linked panels over one time slider. Static files, no build step. |
 
 ## The result in one paragraph

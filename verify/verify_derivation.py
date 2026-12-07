@@ -163,6 +163,48 @@ check("(41) k=0: w = -(3 - sech^2)/(3 tanh^2) < -1 for finite tau",
       zero(w0 + (3 - sech2) / (3 * sp.tanh(eta)**2))
       and all(float(w0.subs({tau: t, a: 1, c: 1})) < -1 for t in (0.1, 1, 3)))
 
+# ---------------------------------------------------------------- §16
+print("§16  the horizon's surface gravity is alpha")
+ts, r = sp.symbols("t_s r", real=True)
+f = 1 - r**2 / L**2
+om2 = sp.Matrix([sp.cos(th), sp.sin(th) * sp.cos(ph), sp.sin(th) * sp.sin(ph)])
+Xst = sp.Matrix([L * sp.sqrt(f) * sp.sinh(c * ts / L), L * sp.sqrt(f) * sp.cosh(c * ts / L)] + list(r * om2))
+check("(43) static embedding lies on H_L", zero(dot5(Xst, Xst) - L**2))
+Jst = Xst.jacobian([ts, r, th, ph])
+gst = sp.simplify(Jst.T * eta5 * Jst)
+check("(44) static metric -f c^2 dt_s^2 + dr^2/f + r^2 dOmega_2^2",
+      all(zero(e) for e in (gst - sp.diag(-f * c**2, 1 / f, r**2, r**2 * sp.sin(th)**2))))
+# (45): global point (tau, chi) at angles (theta, phi) -> static (t_s, r)
+Xgl = X.subs(xi, L)
+r_gl = L * sp.cosh(eta) * sp.sin(chi)
+check("(45) r = b(tau) sin chi", zero(sum(Xgl[i]**2 for i in (2, 3, 4)) - r_gl**2))
+check("(45) tanh(c t_s/L) = tanh(alpha tau/c) / cos chi", zero(Xgl[0] / Xgl[1] - sp.tanh(eta) / sp.cos(chi)))
+check("(45) t_s = tau on the central worldline chi = 0",
+      all(zero(e) for e in (Xst.subs(r, 0).subs(ts, tau) - Xgl.subs(chi, 0))))
+Xh = Xst.subs(r, L)
+check("(46) horizon r = L is X^1 = +-cT on H_L", zero(Xh[1]**2 - Xh[0]**2))
+kappa = c**2 / 2 * sp.Abs(sp.diff(f, r).subs(r, L))
+check("(47) kappa = c^2/L = alpha  (Killing time = proper time at r = 0)",
+      zero(kappa - a) and zero(gst[0, 0].subs(r, 0) + c**2))
+Uc = sp.diff(Xst.subs(r, 0), ts)
+Ac = sp.diff(Uc, ts)
+check("(48) central observer: 5D acceleration = alpha = kappa", zero(sp.sqrt(dot5(Ac, Ac)) - kappa))
+check("(48) hbar kappa/(2 pi c k_B) = hbar alpha/(2 pi c k_B)",
+      zero(hbar * kappa / (2 * sp.pi * c * kB) - TU))
+# (49): observer hovering at fixed r < L. 4D acceleration from the static metric; 5D from the embedding.
+rr = sp.symbols("r_0", positive=True)
+fr = f.subs(r, rr)
+a4 = c**2 / 2 * sp.Abs(sp.diff(f, r).subs(r, rr)) / sp.sqrt(fr)
+rate_s = c * sp.sqrt(fr)                      # c dtau_p/dt_s
+Us = sp.diff(Xst.subs(r, rr), ts) / (rate_s / c)
+As = sp.diff(Us, ts) / (rate_s / c)
+a5sq = sp.simplify(dot5(As, As))  # squares: both sides are positive for r_0 < L
+check("(49) hovering observer: U.U = -c^2", zero(dot5(Us, Us) + c**2))
+check("(49) 5D acceleration^2 = alpha^2 / f", zero(a5sq - a**2 / fr))
+check("(49) a5^2 = a4^2 + alpha^2, as (35) requires", zero(a5sq - a4**2 - a**2))
+check("(49) Unruh(a5)^2 = (Hawking(kappa) / sqrt(f))^2: the Tolman law",
+      zero(a5sq * (hbar / (2 * sp.pi * c * kB))**2 - (hbar * kappa / (2 * sp.pi * c * kB))**2 / fr))
+
 # ---------------------------------------------------------------- §15
 print("§15  observational anchoring (closed k=+1 branch)")
 Om_k = sp.simplify(-c**2 / (b**2 * H**2))
