@@ -118,6 +118,11 @@ for (const input of document.querySelectorAll('input[name=k]')) {
   input.addEventListener('change', () => store.set({ k: Number(input.value) }));
 }
 
+const tau2 = document.getElementById('tau2');
+const tau2Out = document.getElementById('tau2-out');
+tau2.addEventListener('input', () => store.set({ u: Number(tau2.value) }));
+document.getElementById('now2').addEventListener('click', () => document.getElementById('now').click());
+
 const globals = document.getElementById('globals');
 store.on(() => {
   const { u, mode, m } = store.state;
@@ -137,6 +142,11 @@ store.on(() => {
   const since = U.branch === 'bang' ? 'since the Big Bang' : 'from the bounce';
   tauOut.innerHTML = `αt/c = ${fix(u, 3)} &nbsp;·&nbsp; ${fix(u * sc.hubbleTimeGyr, 4)} Gyr ${since}`;
   startBtn.textContent = U.branch === 'bang' ? 'Big Bang' : 'Bounce';
+  tau2.min = tau.min;
+  tau2.max = tau.max;
+  tau2.value = String(u);
+  tau2Out.textContent = `${fix(u * sc.hubbleTimeGyr, 4)} Gyr ${since}`;
+  document.getElementById('now2').disabled = U.today === null;
   document.getElementById('now').disabled = U.today === null;
   if (mass) {
     mSlider.value = String(m > 0 ? Math.log10(m) : LOG_M[0]);
