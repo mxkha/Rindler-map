@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rindler-map Explorer</title>
+  <meta name="description" content="Flat five-dimensional space, sliced in Rindler coordinates, contains a closed expanding universe. Explore it.">
+  <script>
+    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="title">
+      <h1>Rindler-map</h1>
+      <p>A closed expanding universe found inside flat five-dimensional space. Every number on this page comes
+        from the <a href="https://github.com/mxkha/Rindler-map/blob/main/derivation/rindler-to-flrw.md">derivation</a>;
+        the labels in brackets are its equation numbers.</p>
+    </div>
+    <button id="theme" class="ghost" type="button" aria-label="Switch light or dark">◐</button>
+  </header>
+
+  <section class="controls" aria-label="Time and parameters">
+    <fieldset class="seg universe">
+      <legend>Universe</legend>
+      <label><input type="radio" name="mode" value="framework" checked> Framework (no mass)</label>
+      <label><input type="radio" name="mode" value="mass"> With mass <span class="eq">§17</span></label>
+    </fieldset>
+    <div id="mass-controls" class="mass" hidden>
+      <label class="slider">mass m <input id="m" type="range" step="0.01"></label>
+      <output id="m-out" for="m"></output>
+      <div id="mass-presets" class="buttons"></div>
+    </div>
+    <div class="time">
+      <label for="tau">Cosmic time</label>
+      <input id="tau" type="range" step="0.01">
+      <output id="tau-out" for="tau"></output>
+      <div class="buttons">
+        <button id="auto" class="auto" type="button" aria-pressed="true" title="Let the values move on their own. Touching a control takes it over; press Auto to hand it back.">Auto</button>
+        <button id="bounce" type="button">Bounce</button>
+        <button id="now" type="button" title="Framework: earliest time with |Ω_k| below 0.002 (42). With mass: when H equals the measured H₀ (57)">Today</button>
+      </div>
+    </div>
+    <fieldset class="seg">
+      <legend>H₀ <span class="eq">(19)</span></legend>
+      <label><input type="radio" name="preset" value="planck" checked> Planck 67.4</label>
+      <label><input type="radio" name="preset" value="shoes"> SH0ES 73.04</label>
+    </fieldset>
+    <fieldset class="seg">
+      <legend>Reading of α</legend>
+      <label title="Today is already the late-time limit (§9)"><input type="radio" name="reading" value="19"> cH₀ <span class="eq">(19)</span></label>
+      <label title="Matter still adds to today's rate (§17)"><input type="radio" name="reading" value="19'" checked> cH₀√Ω<sub>Λ</sub> <span class="eq">(19′)</span></label>
+    </fieldset>
+    <dl id="globals" class="readout"></dl>
+  </section>
+
+  <div class="timebar" aria-label="Cosmic time, always in view">
+    <label for="tau2">Time</label>
+    <input id="tau2" type="range" step="0.002">
+    <output id="tau2-out" for="tau2"></output>
+    <button id="auto2" class="auto" type="button" aria-pressed="true">Auto</button>
+    <button id="now2" type="button">Today</button>
+  </div>
+
+  <main class="grid">
+    <article id="compare" class="panel wide">
+      <h2><span class="num">★</span> On the other hand: the framework with mass</h2>
+      <p class="cap">The same closed universe and the same Λ, once without matter and once with it, each read at its
+        own "today". Change the mass with <b>Universe → With mass</b>. <span class="eq">§17</span></p>
+      <div class="table-wrap"><table data-out></table></div>
+    </article>
+
+    <article id="wedge" class="panel">
+      <h2><span class="num">1</span> The 5D Rindler wedge</h2>
+      <p class="cap">Flat 5D space, cut along one direction of space. Each hyperbola is a slice
+        ξ = const <span class="eq">(4)</span>: a whole de Sitter universe of radius ξ <span class="eq">(32)</span>.
+        On the gold one, ξ = L, cosmic time τ is proper time <span class="eq">(14)</span>.</p>
+      <p class="cap mass-only">With mass (green): the universe's profile |X| = a, cT from <span class="eq">(50)</span>.
+        A Big Bang starts at the origin and stays inside the light cone. Late on it hugs the dashed copy of H<sub>L</sub>,
+        shifted by δ in 5D time <span class="eq">(56)</span>.</p>
+      <canvas aria-label="Rindler wedge diagram"></canvas>
+      <label class="slider">ξ <input type="range" name="xi" min="0.5" max="3" step="0.01" value="1"> <output data-xi></output></label>
+      <dl class="readout" data-out></dl>
+    </article>
+
+    <article id="hyperboloid" class="panel">
+      <h2><span class="num">2</span> The universe as a surface</h2>
+      <p class="cap">One dimension down: space is a circle of radius b(τ) <span class="eq">(12)</span>, and the
+        universe is the hyperboloid it sweeps out. Light rays are straight lines on it. Two of them, X = ±cT, are the
+        observer's horizons. Drag to turn it.</p>
+      <p class="cap mass-only">With mass (green): the universe starts at a point, the Big Bang, and opens up inside the
+        light cone <span class="eq">(54)</span>. The framework's hyperboloid stays faint behind it.</p>
+      <canvas tabindex="0" aria-label="de Sitter hyperboloid, drag or use arrow keys to rotate"></canvas>
+      <div class="buttons framework-only">
+        <button type="button" data-flash>Flash light from the observer</button>
+        <button type="button" class="ghost" data-clear>Clear</button>
+      </div>
+      <dl class="readout" data-out></dl>
+      <p class="note">The 5D acceleration α points straight out of this surface <span class="eq">(33)–(35)</span>.
+        Observers on it are in free fall and feel nothing.</p>
+    </article>
+
+    <article id="cosmology" class="panel wide">
+      <h2><span class="num">3</span> What fills it</h2>
+      <p class="cap mass-only">With mass: both universes from their own start, the framework from its bounce, the
+        mass universe from its bounce or Big Bang. The 5D acceleration <span class="eq">(55)</span> is negative while
+        expansion slows down and crosses zero when it starts to speed up. Horizontal axis: αt/c.</p>
+      <p class="cap framework-only">The Friedmann equations <span class="eq">(20)–(21)</span> read the matter content off b(τ).
+        The embedding gives k = +1: a pure cosmological constant. The other k values give the same b(τ) the matter it
+        would need in flat or open space: Λ plus a w = −⅓ component <span class="eq">(37)–(38)</span>, which breaks the
+        energy conditions <span class="eq">(39)–(41)</span>. Horizontal axis: ατ/c.</p>
+      <fieldset class="seg framework-only">
+        <legend>Curvature k</legend>
+        <label><input type="radio" name="k" value="1" checked> +1 (the embedding)</label>
+        <label><input type="radio" name="k" value="0"> 0</label>
+        <label><input type="radio" name="k" value="-1"> −1</label>
+      </fieldset>
+      <div class="charts">
+        <canvas aria-label="scale factor"></canvas>
+        <canvas aria-label="Hubble rate"></canvas>
+        <canvas aria-label="density and pressure"></canvas>
+        <canvas aria-label="equation of state"></canvas>
+      </div>
+      <dl class="readout" data-out></dl>
+    </article>
+
+    <article id="light" class="panel wide">
+      <h2><span class="num">4</span> Light journey planner</h2>
+      <p class="cap">Pick a galaxy and see what light can do between it and us. The map squeezes all of time and
+        space into a square, keeping light at 45°. We are the gold left edge. The red diagonal is our event horizon:
+        light from beyond it never reaches us. Click the map to move the galaxy. With mass, the map follows the
+        mass universe, whose bottom edge is the Big Bang.</p>
+      <div class="planner">
+        <div class="map">
+          <canvas aria-label="conformal diagram of the universe"></canvas>
+          <div class="buttons">
+            <button type="button" data-zoom="now" aria-pressed="true">Near today</button>
+            <button type="button" data-zoom="all" aria-pressed="false">Whole history</button>
+          </div>
+        </div>
+        <div class="trip">
+          <label class="field">Galaxy's distance today
+            <span><input type="number" name="dist" min="0" step="any" inputmode="decimal"> Gly</span>
+          </label>
+          <div data-out></div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <p><b>What this is not.</b> The model has no Big Bang: τ = 0 is a bounce. It has no matter or radiation, and
+      setting α = cH₀ makes Λ about 1.45 times the measured value. Read it as the late-time future of a universe like
+      ours (§15). "Today" is the earliest τ that keeps the curvature within the Planck + BAO limit
+      <span class="eq">(42)</span>.</p>
+    <p><b>With mass</b> (§17) adds dust only, no radiation, so the first few hundred thousand years are not
+      described. "Today" there is the moment the expansion rate equals the measured H₀. Light travel uses the
+      closed geometry; galaxies are comoving points.</p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
