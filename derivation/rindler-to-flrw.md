@@ -3,8 +3,8 @@
 **A rigorous derivation with $`c`$ explicit throughout.**
 
 Every boxed result and the key intermediate steps below are recomputed symbolically from the embedding (4) by
-[`verify/verify_derivation.py`](../verify/verify_derivation.py) (56 checks). Equations (1)–(31) are the
-original derivation; §§12–17, equations (32)–(57), extend it.
+[`verify/verify_derivation.py`](../verify/verify_derivation.py) (62 checks). Equations (1)–(31) are the
+original derivation; §§12–18, equations (32)–(62), extend it.
 
 ---
 
@@ -684,6 +684,80 @@ and $`\Lambda = 3/L^2`$ then equals the measured value exactly, removing tension
 the special case of (19′) in which "today" is already at $`\tau\to\infty`$ (§9). Both readings are kept; the explorer
 defaults to (19′).
 
+## §18. On the other hand: the slice's acceleration and galaxy dynamics
+
+This section is a test, not a derivation of MOND. It asks whether the 5D acceleration $`\alpha`$ of §13–§16 can set the
+acceleration scale seen in galaxy rotation curves, states the one mechanism in the literature that uses exactly the
+relation (49), and checks it against real galaxies.
+
+**Bookkeeping: a cosmic acceleration with a $`2\pi`$.** From (18) and (48), $`\beta = 1/(k_BT_U) = 2\pi/(\hbar H_\infty)`$,
+so $`H_\infty/2\pi = 1/(\hbar\beta)`$. Define
+
+```math
+\boxed{\;a_\infty \equiv \frac{c\,H_\infty}{2\pi} = \frac{\alpha}{2\pi} = \frac{c\,k_B\,T_U}{\hbar}
+= \frac{c^2}{2\pi}\sqrt{\frac{\Lambda}{3}}\;} \tag{58}
+```
+
+the last form using $`\Lambda = 3/L^2`$ (§15). With (19′) and Planck $`H_0`$, $`a_\infty = 0.865\times10^{-10}`$ m/s².
+Milgrom noted early that the MOND scale is $`a_0 \approx cH_0/2\pi \approx c^2\sqrt{\Lambda/3}/2\pi`$; the second form is
+exactly (58). The fit of the radial acceleration relation (RAR) to 2693 points in 153 SPARC galaxies gives
+$`a_0 = 1.20 \pm 0.02\,(\text{stat}) \pm 0.24\,(\text{sys})\times10^{-10}`$ m/s² (McGaugh, Lelli & Schombert, *PRL*
+**117** (2016) 201101), so $`a_\infty/a_0 = 0.72`$: the same order, about $`1.4\sigma`$ low.
+
+**The mechanism that uses (49): inertia from the Unruh temperature.** Milgrom, *Phys. Lett. A* **253** (1999) 273
+([astro-ph/9805346](https://arxiv.org/abs/astro-ph/9805346)), proposed that inertia responds not to the temperature an
+accelerated body sees in de Sitter space but to its excess over the temperature seen at rest. By (49) the two are
+$`\hbar\sqrt{a^2+\alpha^2}/(2\pi ck_B)`$ and $`\hbar\alpha/(2\pi ck_B)`$, so the hypothesis reads
+
+```math
+\frac{F}{m} = \sqrt{a^2 + \alpha^2} - \alpha = a\,\mu\!\Big(\frac{a}{\alpha}\Big),\qquad
+\mu(x) = \sqrt{1 + x^{-2}} - x^{-1}. \tag{59}
+```
+
+Here $`a`$ is the body's acceleration (see the caveat below on which acceleration) and the $`2\pi`$ of the
+temperatures has cancelled. Setting $`F/m`$ equal to the Newtonian pull $`g_N`$ of the visible matter and solving,
+
+```math
+\boxed{\;g = \sqrt{g_N\,(g_N + 2\alpha)}\;},\qquad
+g \to g_N \ (g_N \gg \alpha),\qquad g \to \sqrt{2\alpha\,g_N} \ (g_N \ll \alpha). \tag{60}
+```
+
+The second limit is the deep-MOND law with effective scale $`2\alpha`$. For a flat rotation curve far from a mass $`M`$
+($`g = v^2/R`$, $`g_N = GM/R^2`$) it gives the baryonic Tully–Fisher relation
+
+```math
+v^4 = 2\alpha\,G M. \tag{61}
+```
+
+**Test against SPARC.** Using the 2693 RAR points (stellar mass-to-light 0.5 at 3.6 µm) and their listed errors on
+$`g_{\rm obs}`$ (script [`verify/sparc_rar_test.py`](../verify/sparc_rar_test.py)):
+
+| scale used in (60) | mean of $`\log g_{\rm obs} - \log g`$ | rms (dex) | reading |
+|---|---|---|---|
+| $`\alpha = 5.44\times10^{-10}`$ (slice) | −0.36 | 0.164 | predicts 2.3× too much gravity: fails |
+| best fit, $`0.74\times10^{-10}`$ | 0.00 | 0.135 | 7.3× smaller than $`\alpha`$ |
+| $`a_\infty = \alpha/2\pi = 0.865\times10^{-10}`$ | −0.02 | 0.136 | 5% too much gravity |
+| Milgrom's usual curve, $`a_0 = 1.16\times10^{-10}`$ (best fit) | 0.00 | 0.133 | reference |
+
+```math
+\alpha_{\rm fit} = 0.74\times10^{-10}\ \text{m/s}^2 = 0.86\,a_\infty = \frac{\alpha}{7.3}. \tag{62}
+```
+
+**The $`2\pi`$ problem.** The mechanism (59) fixes the shape of the RAR well, but with the slice's own $`\alpha`$ it is off
+by a factor of about $`2\pi`$ in the scale: galaxies want $`\alpha/2\pi`$, not $`\alpha`$. Because both temperatures in
+(59) carry the same $`2\pi`$, the mechanism cannot produce it; replacing $`\alpha`$ by $`a_\infty`$ in (60) is done by
+hand. Where a factor $`1/2\pi`$ would come from is open.
+
+**The free-fall problem.** A star on a circular orbit is in free fall: its 4D proper acceleration is zero, like the
+comoving observers of §13. By (49) it then sees only the rest temperature, and (59) gives no force. For (59) to act,
+$`a`$ must be the star's acceleration measured against the cosmic rest frame of the slice ($`v^2/R`$), not its proper
+acceleration. The embedding singles out that frame (the comoving observers, $`a_4 = 0`$, $`a_5 = \alpha`$), but nothing
+in §§1–17 makes orbital motion enter $`a_5`$. This is the missing link between the slice and galaxy dynamics.
+
+**What §18 shows.** The slice supplies a cosmic acceleration (58) of the right size, and the relation (49) it
+derives is the ingredient of a known inertia mechanism whose shape fits 153 galaxies. It does not show that galaxies
+respond to $`\alpha`$: the scale is off by $`2\pi`$ and the acceleration that should enter is not fixed by the geometry.
+
 ---
 
 ## What was assumed, what was derived
@@ -703,6 +777,8 @@ defaults to (19′).
   gravity $`\kappa = \alpha`$ (47), the equality $`T_H = T_U`$ (48), and the Tolman law from the 5D acceleration (49).
 - With mass (§17): every closed universe embeds by (50); the critical mass (53); the timelike profile (54); the
   5D acceleration (55); the late-time approach to $`H_L`$ (56, checked numerically); and the numbers (57).
+- In §18: the forms of $`a_\infty`$ (58), the solution (60) of the inertia law (59) with its two limits, and the
+  Tully–Fisher form (61).
 
 **Assumed:**
 
@@ -711,6 +787,8 @@ defaults to (19′).
 - That the scale factor is $`b(\tau)`$ given by (12), not some other FLRW evolution. §17 relaxes this by adding
   dust, and keeps radiation out.
 - In §17, the Planck-like values $`\Omega_\Lambda`$, $`\Omega_k`$ and the reading (19′) of $`\alpha`$.
+- In §18, Milgrom's hypothesis (59) that inertia follows the excess Unruh temperature, and which acceleration
+  enters it.
 
 **Imported, not derived here:**
 
@@ -718,6 +796,7 @@ defaults to (19′).
   the 4D and 5D detectors share one quantum state, so that (36) and (48) describe the same thermal bath
   (Deser & Levin 1997, 1999).
 - Observational values: $`H_0`$, $`\Omega_\Lambda`$, $`\Omega_k`$ (Planck 2018; SH0ES 2022) and CODATA 2018 constants.
+- The SPARC radial acceleration data and its fit $`a_0`$ (McGaugh, Lelli & Schombert 2016; Lelli et al. 2017).
 
 **Not claimed:**
 
@@ -729,4 +808,5 @@ defaults to (19′).
   $`k=+1`$; the general-$`k`$ forms are FLRW evaluations of the same $`b(\tau)`$ with different fluid content, not
   geometric branches, and they violate the null energy condition (§14).
 - Any description of the early universe (§15, point 1).
-- Any physical link between $`\alpha`$ and the MOND scale.
+- Any physical link between $`\alpha`$ and the MOND scale. §18 tests one proposed link and states the two steps
+  (the factor $`2\pi`$ and the free-fall problem) that it does not supply.

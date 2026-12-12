@@ -273,6 +273,28 @@ rhoL_inf = 3 * Hinf**2 / (8 * math.pi * 6.67430e-11)
 Linf = 299792458 / Hinf
 print(f"  total mass 2 pi^2 m rho_L L^3 = {2 * math.pi**2 * mreal * rhoL_inf * Linf**3:.3e} kg")
 
+# ---------------------------------------------------------------- §18
+print("§18  the slice's acceleration and galaxy dynamics (inertia law, limits)")
+Hinf18 = a / c
+TU18 = hbar * a / (2 * sp.pi * c * kB)
+ainf = c * Hinf18 / (2 * sp.pi)
+Lam18 = 3 / L**2
+check("(58) a_inf = alpha/2pi = c k_B T_U / hbar", zero(ainf - a / (2 * sp.pi)) and zero(ainf - c * kB * TU18 / hbar))
+check("(58) a_inf = c^2 sqrt(Lambda/3) / 2pi", zero(ainf - c**2 * sp.sqrt(Lam18 / 3) / (2 * sp.pi)))
+acc, gN, x = sp.symbols("a g_N x", positive=True)
+mu = sp.sqrt(1 + x**-2) - 1 / x
+check("(59) sqrt(a^2+alpha^2) - alpha = a mu(a/alpha)",
+      zero(sp.sqrt(acc**2 + a**2) - a - acc * mu.subs(x, acc / a)))
+g60 = sp.sqrt(gN * (gN + 2 * a))
+check("(60) g = sqrt(g_N (g_N + 2 alpha)) solves sqrt(g^2+alpha^2) - alpha = g_N",
+      zero(sp.expand(g60**2 + a**2 - (gN + a) ** 2)))  # both sides positive, so compare squares
+check("(60) limits: g/g_N -> 1 (g_N >> alpha), g/sqrt(2 alpha g_N) -> 1 (g_N << alpha)",
+      sp.limit(g60 / gN, gN, sp.oo) == 1 and sp.limit(g60 / sp.sqrt(2 * a * gN), gN, 0) == 1)
+v, R, Mm = sp.symbols("v R M", positive=True)
+deep = sp.sqrt(2 * a * G * Mm / R**2)  # deep limit of (60) with g_N = GM/R^2
+check("(61) v^2/R = sqrt(2 alpha G M)/R  =>  v^4 = 2 alpha G M",
+      zero((deep * R) ** 2 - 2 * a * G * Mm))
+
 # ---------------------------------------------------------------- §15
 print("§15  observational anchoring (closed k=+1 branch)")
 Om_k = sp.simplify(-c**2 / (b**2 * H**2))

@@ -8,8 +8,9 @@ an interactive explorer of the geometry.
 
 | Path | What it is |
 |---|---|
-| [`derivation/rindler-to-flrw.md`](derivation/rindler-to-flrw.md) | The derivation: from $`M^{1,4}`$ to the closed FLRW metric $`ds^2 = -c^2d\tau^2 + L^2\cosh^2(c\tau/L)\,d\Omega_3^2`$, its Friedmann content for any $`k`$, and its contact with observation. Equations (1)–(57), including the version with mass (§17). |
-| [`verify/verify_derivation.py`](verify/verify_derivation.py) | Recomputes the boxed results and key steps symbolically from the embedding alone (56 checks), and prints the numbers in §15. |
+| [`derivation/rindler-to-flrw.md`](derivation/rindler-to-flrw.md) | The derivation: from $`M^{1,4}`$ to the closed FLRW metric $`ds^2 = -c^2d\tau^2 + L^2\cosh^2(c\tau/L)\,d\Omega_3^2`$, its Friedmann content for any $`k`$, and its contact with observation. Equations (1)–(62), including the version with mass (§17) and a test of the slice's acceleration against galaxy rotation data (§18). |
+| [`verify/verify_derivation.py`](verify/verify_derivation.py) | Recomputes the boxed results and key steps symbolically from the embedding alone (62 checks), and prints the numbers in §15. |
+| [`verify/sparc_rar_test.py`](verify/sparc_rar_test.py) | §18: tests the inertia law (60) against the 2693-point SPARC radial acceleration relation. Downloads the data; needs numpy and network access, so it is not part of CI. |
 | [`explorer/`](explorer/) | The interactive explorer: four linked panels over one time slider. Static files, no build step. |
 
 ## The result in one paragraph
