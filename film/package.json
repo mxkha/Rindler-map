@@ -1,0 +1,6 @@
+{
+  "name": "the-slice-film",
+  "private": true,
+  "description": "Renders The Slice, a narrated film of the Rindler-map derivation",
+  "dependencies": { "@fontsource/jost": "5.3.1", "katex": "0.16.11" }
+}

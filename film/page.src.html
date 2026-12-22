@@ -1,0 +1,76 @@
+<title>The slice film</title>
+<meta name="claude:search" content="A seven-minute narrated film and mini lecture that walks through a chain of physics equations as a space voyage: flat five-dimensional space, Rindler surfaces, one slice that is an expanding universe, horizons, temperature, and galaxy rotation. Watch it in a dark cinema player, or jump by picture and equation from a storyboard of 19 scenes. Similar to a science documentary or video essay.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050506;--ink:#f1ece0;--dim:#b4ad9f;--line:#2a2825;--hot:#f4c27a}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Jost,"Century Gothic",Futura,sans-serif;overflow-x:clip}
+.w{max-width:1320px;margin:auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+#st{position:relative;background:#000;aspect-ratio:16/9;max-height:86vh;width:100%;margin:auto;overflow:hidden}
+#st video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0}
+#st video.on{opacity:1}
+#st:fullscreen{max-height:none;height:100%;aspect-ratio:auto}
+#big{position:absolute;inset:0;width:100%;height:100%;border:0;background:url(web/poster.jpg) center/cover;color:var(--ink);cursor:pointer;display:grid;place-items:center;font:inherit}
+#big span{display:flex;align-items:center;gap:14px;background:rgba(5,5,6,.72);padding:14px 28px 14px 22px;border-radius:99px;font-size:20px;margin-top:24%}
+#msg{position:absolute;left:0;right:0;top:12px;text-align:center;color:var(--dim);font-size:15px}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 0}
+.bar button{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.bar button:hover,.c:hover{background:#171614}button:focus-visible,#tr:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+#tr{flex:1;height:44px;position:relative;cursor:pointer;touch-action:none}
+#tr i{position:absolute;top:20px;height:4px;background:#3b3833;border-radius:2px}
+#tr b{position:absolute;top:20px;left:0;height:4px;background:var(--hot);border-radius:2px;pointer-events:none}
+#tm{font-size:15px;color:var(--dim);font-variant-numeric:tabular-nums;flex:none}
+h1{font-weight:300;font-size:clamp(34px,5vw,52px);line-height:1.05;margin:26px 0 10px}
+.lead{max-width:62ch;margin:0 0 8px}.key{color:var(--dim);max-width:70ch;margin:0 0 26px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:26px 20px;padding-bottom:20px}
+.c{all:unset;cursor:pointer;display:flex;flex-direction:column;border-radius:4px;box-sizing:border-box}
+.c:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.c>img{width:100%;aspect-ratio:1920/816;object-fit:cover;display:block;border-radius:4px 4px 0 0}
+.c .e{height:64px;display:flex;align-items:center;gap:18px;padding:10px 10px 0}
+.c .e img{max-height:48px;max-width:100%;width:auto;object-fit:contain;object-position:left}
+.c p{margin:0;padding:6px 10px 12px;font-size:16px;line-height:1.4}.c p span{display:block;color:var(--dim);font-size:14.5px}
+.c.now>img{box-shadow:0 0 0 2px var(--hot)}
+h2{font-weight:400;font-size:26px;margin:28px 0 8px}
+.n{border-top:1px solid var(--line);margin-top:22px;padding-bottom:56px}.n ul{margin:0;padding-left:1.1em;max-width:72ch}.n li{margin:6px 0}.n a{color:var(--hot)}
+</style>
+<div id="st"><video id="v0" playsinline preload="auto"></video><video id="v1" playsinline preload="auto"></video><div id="msg" role="status"></div>
+<button id="big" aria-label="Play the film"><span><svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 1l19 11L2 23z" fill="currentColor"/></svg>Play, 6:49</span></button></div>
+<div class="w"><div class="bar"><button id="pp" aria-label="Play or pause"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path id="ic" d="M4 1l15 9L4 19z"/></svg></button>
+<div id="tr" role="slider" tabindex="0" aria-label="Position in the film" aria-valuemin="0"></div><span id="tm">0:00 / 6:49</span>
+<button id="mu" aria-label="Mute or unmute"><svg width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 7h4l5-5v16l-5-5H1z" fill="currentColor"/><path id="mw" d="M14 6q3 4 0 8M17 3q6 7 0 14"/></svg></button>
+<button id="fs" aria-label="Full screen"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7V1h6M13 1h6v6M19 13v6h-6M7 19H1v-6"/></svg></button></div>
+<h1>The slice, a thought experiment</h1>
+<p class="lead">Take away every planet, star and force. What remains is flat space with five dimensions. Choose one curved surface inside it, stay on it, and you are living in an expanding universe. One number, α, then follows you through everything.</p>
+<p class="key">Pick any picture to jump to that moment. Each equation is marked as derived, a choice, known physics, measured, or a hypothesis, as it is in the film.</p>
+<div class="g" id="g"></div>
+<div class="n"><h2>What is exact, and what is artistic</h2><ul>
+<li>The curved surfaces, the light cone, the sphere, the triangle and the galaxies fading at the horizon are drawn from the equations themselves. Two of the four space directions are hidden, because a screen can't show them.</li>
+<li>The 2,693 points in the test are real measurements from the SPARC galaxy survey (Lelli, McGaugh and Schombert). The rotation curve just before it shows a typical shape, not one named galaxy.</li>
+<li>The planet, the ship and the spiral galaxy are invented scenery. Sizes, clock speeds and brightness are not to scale, and the horizon's glow is hugely exaggerated: its real temperature is about 2 × 10⁻³⁰ kelvin.</li>
+<li>The inertia law is Mordehai Milgrom's 1999 proposal. It is a hypothesis, and the film ends on the three things it leaves open.</li>
+<li>The voice is synthetic and the score was composed for this film.</li></ul></div></div>
+<script>{
+const P=/*PARTS*/,S=/*SCENES*/,T=/*TOTAL*/;
+const $=i=>document.getElementById(i),v=[$('v0'),$('v1')],fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+let a=0,p=0,want=false,started=false,drag=false;
+const set=(k,i)=>{if(v[k].dataset.i!=i){v[k].dataset.i=i;v[k].src=P[i].f;v[k].load();}};
+const now=()=>P[p].t+(v[a].dataset.i==p?v[a].currentTime:0);
+const show=()=>{v[a].classList.add('on');v[1-a].classList.remove('on');};
+const play=()=>{const r=v[a].play();if(r)r.catch(()=>{want=false;ui();});};
+const next=()=>{if(p+1<P.length){v[a].pause();p++;a=1-a;set(a,p);if(v[a].currentTime>.05)v[a].currentTime=0;show();if(want)play();if(p+1<P.length)set(1-a,p+1);}else{want=false;ui();}};
+const seek=t=>{t=Math.max(0,Math.min(T-.2,t));let i=P.length-1;while(i>0&&P[i].t>t+.001)i--;const o=t-P[i].t;if(i!==p||v[a].dataset.i!=i){v[a].pause();if(v[1-a].dataset.i==i)a=1-a;p=i;set(a,p);show();}
+ const go=()=>{v[a].currentTime=o;};v[a].readyState>0?go():v[a].addEventListener('loadedmetadata',go,{once:true});if(want)play();ui();};
+const toggle=()=>{want=!want;if(want){if(!started){started=true;$('big').hidden=true;}if(now()>T-.5)seek(0);play();if(p+1<P.length)set(1-a,p+1);}else v[a].pause();ui();};
+const tr=$('tr');tr.innerHTML=S.map(s=>`<i style="left:${s.t/T*100}%;width:calc(${s.d/T*100}% - 2px)"></i>`).join('')+'<b></b>';tr.setAttribute('aria-valuemax',Math.round(T));const fill=tr.querySelector('b');
+$('g').innerHTML=S.map((s,i)=>`<button class="c" data-t="${s.t+.05}"><img src="web/s${i}.jpg" alt="" loading="lazy"><span class="e">${s.q.map(q=>`<img src="web/eq-${q}.png" alt="${s.a||''}">`).join('')}</span><p>${s.n}<span>${fmt(s.t)}${s.k?', '+s.k:''}</span></p></button>`).join('');
+const cards=[...document.querySelectorAll('.c')];cards.forEach(c=>c.onclick=()=>{want=true;started=true;$('big').hidden=true;seek(+c.dataset.t);$('st').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
+function ui(){const t=now();fill.style.width=t/T*100+'%';$('tm').textContent=fmt(t)+' / '+fmt(T);tr.setAttribute('aria-valuenow',Math.round(t));tr.setAttribute('aria-valuetext',fmt(t));$('ic').setAttribute('d',want?'M3 1h5v18H3zM12 1h5v18h-5z':'M4 1l15 9L4 19z');let j=S.length-1;while(j>0&&S[j].t>t+.01)j--;cards.forEach((c,i)=>c.classList.toggle('now',started&&i===j));}
+v.forEach((x,k)=>{x.onended=()=>{if(k===a)next();};x.ontimeupdate=()=>{if(k===a&&!drag)ui();};x.onwaiting=()=>{if(k===a&&want)$('msg').textContent='Loading';};x.onplaying=()=>{$('msg').textContent='';};x.onerror=()=>{if(k===a&&started)$('msg').textContent='This part of the film did not load. Pick a scene to try again.';x.dataset.i='';};x.onclick=toggle;});
+const pos=e=>{const r=tr.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*T;};
+tr.onpointerdown=e=>{drag=true;tr.setPointerCapture(e.pointerId);fill.style.width=pos(e)/T*100+'%';};tr.onpointermove=e=>{if(drag)fill.style.width=pos(e)/T*100+'%';};tr.onpointerup=e=>{if(!drag)return;drag=false;if(!started){started=true;$('big').hidden=true;want=true;}seek(pos(e));};
+tr.onkeydown=e=>{const d={ArrowRight:5,ArrowLeft:-5}[e.key];if(d){e.preventDefault();seek(now()+d);}else if(e.key===' '){e.preventDefault();toggle();}};
+$('pp').onclick=toggle;$('big').onclick=toggle;$('mu').onclick=()=>{const m=!v[0].muted;v.forEach(x=>x.muted=m);$('mw').style.display=m?'none':'';};
+$('fs').onclick=()=>{const s=$('st');if(document.fullscreenElement)document.exitFullscreen();else if(s.requestFullscreen)s.requestFullscreen().catch(()=>{});else if(v[a].webkitEnterFullscreen)v[a].webkitEnterFullscreen();};
+set(0,0);show();ui();
+}</script>

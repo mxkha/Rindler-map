@@ -12,6 +12,7 @@ an interactive explorer of the geometry.
 | [`verify/verify_derivation.py`](verify/verify_derivation.py) | Recomputes the boxed results and key steps symbolically from the embedding alone (62 checks), and prints the numbers in §15. |
 | [`verify/sparc_rar_test.py`](verify/sparc_rar_test.py) | §18: tests the inertia law (60) against the 2693-point SPARC radial acceleration relation. Downloads the data; needs numpy and network access, so it is not part of CI. |
 | [`explorer/`](explorer/) | The interactive explorer: four linked panels over one time slider. Static files, no build step. |
+| [`film/`](film/) | The source of *The Slice*, a 6:50 narrated film of the whole chain, from flat 5D space to the open 2π problem. |
 
 ## The result in one paragraph
 

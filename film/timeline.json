@@ -1,0 +1,389 @@
+{
+"total": 409.763,
+"cues": [
+{
+"i": 0,
+"scene": "planet",
+"t": 2.5,
+"d": 6.767,
+"text": "Come with me on a thought experiment. You don't need to hold any of it in your head. That's what the ship is for."
+},
+{
+"i": 1,
+"scene": "planet",
+"t": 10.267,
+"d": 5.773,
+"text": "First, we take things away. The planet. The stars. All matter, and all gravity."
+},
+{
+"i": 2,
+"scene": "void",
+"t": 20.74,
+"d": 7.83,
+"text": "What's left is flat space. Four directions to move in, and one direction of time. Five dimensions, and nothing in them."
+},
+{
+"i": 3,
+"scene": "void",
+"t": 30.17,
+"d": 8.258,
+"text": "We can't draw five. So on this screen, up is time, and two of the space directions stay hidden. The maths keeps all of them."
+},
+{
+"i": 4,
+"scene": "cone",
+"t": 40.928,
+"d": 6.238,
+"text": "At the centre, one flash of light. It spreads out as it climbs through time, and its path is a cone."
+},
+{
+"i": 5,
+"scene": "cone",
+"t": 48.366,
+"d": 7.87,
+"text": "We're outside that cone. Out here, every point has a distance from the centre that everyone agrees on. Call it ξ."
+},
+{
+"i": 6,
+"scene": "family",
+"t": 59.136,
+"d": 9.191,
+"text": "All the points at one ξ make a surface, curved like this. A bigger ξ, a wider surface. Together they fill everything outside the cone."
+},
+{
+"i": 7,
+"scene": "family",
+"t": 69.327,
+"d": 7.297,
+"text": "Rewrite flat space using ξ, and you get this line. Nothing has changed. It's still empty, and still flat."
+},
+{
+"i": 8,
+"scene": "family",
+"t": 77.824,
+"d": 5.072,
+"text": "But look at the middle term. How fast your clock runs depends on which surface you're on."
+},
+{
+"i": 9,
+"scene": "choice",
+"t": 85.796,
+"d": 8.913,
+"text": "Now the one choice that everything rests on. Rindler's choice. Pick the single surface where the label τ and your own clock agree."
+},
+{
+"i": 10,
+"scene": "choice",
+"t": 96.31,
+"d": 6.151,
+"text": "Stay on it. Don't step off. The fifth direction drops out of the line, and what remains is this."
+},
+{
+"i": 11,
+"scene": "choice",
+"t": 104.461,
+"d": 5.491,
+"text": "That is an expanding universe. We didn't add it. It was one slice of empty space."
+},
+{
+"i": 12,
+"scene": "threads",
+"t": 112.852,
+"d": 7.135,
+"text": "Each thread is a galaxy, standing still in space, carried upward by time. Watch the gaps between them grow."
+},
+{
+"i": 13,
+"scene": "balloon",
+"t": 122.487,
+"d": 8.916,
+"text": "At any one moment, space is closed, like the skin of a sphere. It was smallest at the bounce, with radius L, and it grows from there."
+},
+{
+"i": 14,
+"scene": "balloon",
+"t": 132.403,
+"d": 6.275,
+"text": "And late on, its expansion settles to a steady rate: alpha, divided by the speed of light."
+},
+{
+"i": 15,
+"scene": "equator",
+"t": 141.577,
+"d": 10.782,
+"text": "So what is alpha? Go back to a planet for a moment. Fly straight along the equator. You never turn left or right. Yet from outside, your path is always bending."
+},
+{
+"i": 16,
+"scene": "ride",
+"t": 154.659,
+"d": 8.406,
+"text": "Our ship does the same thing. On the surface it floats. No engine, no push. Its four-dimensional acceleration is zero."
+},
+{
+"i": 17,
+"scene": "ride",
+"t": 164.066,
+"d": 8.883,
+"text": "Seen from five dimensions, it accelerates. Always at alpha, and always straight out of the surface, where nobody inside can look."
+},
+{
+"i": 18,
+"scene": "triangle",
+"t": 175.849,
+"d": 12.44,
+"text": "Now fire the engine. You add an acceleration you can feel, along the surface. The hidden one stays at right angles, and it's still alpha. So the two combine like the sides of a right triangle."
+},
+{
+"i": 19,
+"scene": "bend",
+"t": 191.389,
+"d": 7.367,
+"text": "The same number is also the bending of the surface. Einstein's equations read that bending as a cosmological constant."
+},
+{
+"i": 20,
+"scene": "bend",
+"t": 199.956,
+"d": 5.9,
+"text": "The push you can't feel, and the dark energy of empty space. One number, seen from two sides."
+},
+{
+"i": 21,
+"scene": "horizon",
+"t": 208.757,
+"d": 9.654,
+"text": "Expansion has a price. Past a certain distance, light sent to us now will never arrive. Galaxies drift toward that edge, redden, and fade."
+},
+{
+"i": 22,
+"scene": "horizon",
+"t": 219.611,
+"d": 5.754,
+"text": "That edge is a horizon, with its own surface gravity. Work it out, and it's alpha again."
+},
+{
+"i": 23,
+"scene": "horizon",
+"t": 226.765,
+"d": 8.797,
+"text": "And horizons are warm. Hawking's temperature for the edge, and Unruh's temperature for our five-dimensional motion, come out identical."
+},
+{
+"i": 24,
+"scene": "wick",
+"t": 238.662,
+"d": 5.142,
+"text": "Look at the bottom of that fraction. Two pi. Where does a circle come from?"
+},
+{
+"i": 25,
+"scene": "wick",
+"t": 244.804,
+"d": 8.241,
+"text": "Take time, and turn it imaginary. In the maths, a minus sign becomes a plus, and our open surface closes into a sphere."
+},
+{
+"i": 26,
+"scene": "loop",
+"t": 256.345,
+"d": 8.712,
+"text": "On a sphere you can go all the way round. One full turn is two pi. And in quantum physics, the length of that loop sets the temperature."
+},
+{
+"i": 27,
+"scene": "loop",
+"t": 266.857,
+"d": 11.471,
+"text": "So this universe carries two natural accelerations. Divide c squared by its radius, and you get alpha. Divide by the full circle, and you get alpha over two pi."
+},
+{
+"i": 28,
+"scene": "galaxy",
+"t": 281.628,
+"d": 5.473,
+"text": "Now hold on to that second number, and look at a very different place. A galaxy."
+},
+{
+"i": 29,
+"scene": "galaxy",
+"t": 288.301,
+"d": 9.249,
+"text": "Its outer stars should orbit slowly, because so little visible matter is left to pull on them. Vera Rubin measured them. They don't slow down."
+},
+{
+"i": 30,
+"scene": "galaxy",
+"t": 299.15,
+"d": 10.757,
+"text": "The trouble always starts below one tiny acceleration. About one ten-billionth of a metre per second, every second. And that is close to alpha over two pi."
+},
+{
+"i": 31,
+"scene": "milgrom",
+"t": 312.607,
+"d": 9.785,
+"text": "In 1999, Mordehai Milgrom asked whether inertia itself comes from the extra warmth you see when you accelerate. That's a guess, not a theorem."
+},
+{
+"i": 32,
+"scene": "milgrom",
+"t": 323.392,
+"d": 5.611,
+"text": "But on our slice, the triangle gives both temperatures. And out comes a law of gravity."
+},
+{
+"i": 33,
+"scene": "data",
+"t": 332.503,
+"d": 10.591,
+"text": "So let's test it. Every point of light here is a real measurement. Two thousand, six hundred and ninety-three of them, from a hundred and fifty-three galaxies."
+},
+{
+"i": 34,
+"scene": "data",
+"t": 344.094,
+"d": 4.764,
+"text": "Put alpha into the law, and it misses. More than twice too much gravity."
+},
+{
+"i": 35,
+"scene": "data",
+"t": 350.059,
+"d": 3.415,
+"text": "Put in alpha over two pi, and it runs right through them."
+},
+{
+"i": 36,
+"scene": "data",
+"t": 355.274,
+"d": 8.737,
+"text": "But I put that two pi in by hand. The law takes the difference between two temperatures. Both carry the same two pi, and it cancels."
+},
+{
+"i": 37,
+"scene": "gap",
+"t": 366.711,
+"d": 5.446,
+"text": "That's the gap. The galaxies seem to use the circle. The law only knows the radius."
+},
+{
+"i": 38,
+"scene": "gap",
+"t": 373.357,
+"d": 10.461,
+"text": "And there are two more. A star in orbit is falling freely, so it shouldn't feel this at all. And the planets should feel a small extra pull, that nobody has found."
+},
+{
+"i": 39,
+"scene": "outro",
+"t": 386.718,
+"d": 8.883,
+"text": "So here is what we can stand on. Empty space, one choice, and a universe falls out, with a single number running all the way through it."
+},
+{
+"i": 40,
+"scene": "outro",
+"t": 397.001,
+"d": 4.762,
+"text": "The last step is still dark. That's all right. That's where the ship is pointed."
+}
+],
+"scenes": [
+{
+"name": "planet",
+"t": 0,
+"d": 19.84
+},
+{
+"name": "void",
+"t": 19.84,
+"d": 20.188
+},
+{
+"name": "cone",
+"t": 40.028,
+"d": 18.208
+},
+{
+"name": "family",
+"t": 58.236,
+"d": 26.66
+},
+{
+"name": "choice",
+"t": 84.896,
+"d": 27.056
+},
+{
+"name": "threads",
+"t": 111.952,
+"d": 9.635
+},
+{
+"name": "balloon",
+"t": 121.587,
+"d": 19.09
+},
+{
+"name": "equator",
+"t": 140.677,
+"d": 13.082
+},
+{
+"name": "ride",
+"t": 153.759,
+"d": 21.19
+},
+{
+"name": "triangle",
+"t": 174.949,
+"d": 15.54
+},
+{
+"name": "bend",
+"t": 190.489,
+"d": 17.368
+},
+{
+"name": "horizon",
+"t": 207.857,
+"d": 29.905
+},
+{
+"name": "wick",
+"t": 237.762,
+"d": 17.683
+},
+{
+"name": "loop",
+"t": 255.445,
+"d": 25.283
+},
+{
+"name": "galaxy",
+"t": 280.728,
+"d": 30.979
+},
+{
+"name": "milgrom",
+"t": 311.707,
+"d": 19.896
+},
+{
+"name": "data",
+"t": 331.603,
+"d": 34.208
+},
+{
+"name": "gap",
+"t": 365.811,
+"d": 20.007
+},
+{
+"name": "outro",
+"t": 385.818,
+"d": 23.945
+}
+]
+}
