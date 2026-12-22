@@ -13,6 +13,7 @@ an interactive explorer of the geometry.
 | [`verify/sparc_rar_test.py`](verify/sparc_rar_test.py) | §18: tests the inertia law (60) against the 2693-point SPARC radial acceleration relation. Downloads the data; needs numpy and network access, so it is not part of CI. |
 | [`explorer/`](explorer/) | The interactive explorer: four linked panels over one time slider. Static files, no build step. |
 | [`film/`](film/) | The source of *The Slice*, a 6:50 narrated film of the whole chain, from flat 5D space to the open 2π problem. |
+| [`film2/`](film2/) | The source of *Inside the Slice*, a 5:05 first-person film: the Friedmann equations of the slice, the Big Bang with mass, κ = α at a black hole, the cone, and the 2π loop. |
 
 ## The result in one paragraph
 
