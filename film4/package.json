@@ -1,0 +1,6 @@
+{
+  "name": "the-hill-film",
+  "private": true,
+  "description": "Renders The hill, a story that explains the Rindler-map derivation without maths",
+  "dependencies": { "katex": "0.16.11" }
+}

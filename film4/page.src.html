@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The hill</title>
+<meta name="claude:search" content="A nine-minute animated story for people who have never done physics: two people, a parked car and a hill explain dark energy, orbits, horizons and one line of maths. Watch in a dark cinema player, jump by chapter, then read the notes on each metaphor.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050506;--ink:#f1ece0;--dim:#b4ad9f;--line:#2a2825;--hot:#f4c27a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Jost,"Century Gothic",Futura,sans-serif;overflow-x:clip}
+.w{max-width:1320px;margin:auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+#st{position:relative;background:#000;aspect-ratio:16/9;max-height:86vh;width:100%;margin:auto;overflow:hidden}
+#st video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0}
+#st video.on{opacity:1}
+#st:fullscreen{max-height:none;height:100%;aspect-ratio:auto}
+#big{position:absolute;inset:0;width:100%;height:100%;border:0;background:url(web/poster.jpg) center/cover;color:var(--ink);cursor:pointer;display:grid;place-items:center;font:inherit}
+#big span{display:flex;align-items:center;gap:14px;background:rgba(5,5,6,.72);padding:14px 28px 14px 22px;border-radius:99px;font-size:20px;margin-top:24%}
+#msg{position:absolute;left:0;right:0;top:12px;text-align:center;color:var(--dim);font-size:15px}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 0}
+.bar button{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.bar button:hover,.c:hover{background:#171614}button:focus-visible,#tr:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+#tr{flex:1;height:44px;position:relative;cursor:pointer;touch-action:none}
+#tr i{position:absolute;top:20px;height:4px;background:#3b3833;border-radius:2px}
+#tr b{position:absolute;top:20px;left:0;height:4px;background:var(--hot);border-radius:2px;pointer-events:none}
+#tm{font-size:15px;color:var(--dim);font-variant-numeric:tabular-nums;flex:none}
+h1{font-weight:300;font-size:clamp(34px,5vw,52px);line-height:1.05;margin:26px 0 10px}
+.lead{max-width:62ch;margin:0 0 8px}.key{color:var(--dim);max-width:70ch;margin:0 0 26px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:26px 20px;padding-bottom:20px}
+.c{all:unset;cursor:pointer;display:flex;flex-direction:column;border-radius:4px;box-sizing:border-box}
+.c:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.c>img{width:100%;aspect-ratio:40/17;object-fit:cover;display:block;border-radius:4px 4px 0 0}
+.c .e{height:64px;display:flex;align-items:center;gap:18px;padding:10px 10px 0}
+.c .e img{max-height:48px;max-width:100%;width:auto;object-fit:contain;object-position:left}
+.c p{margin:0;padding:6px 10px 12px;font-size:16px;line-height:1.4}.c p span{display:block;color:var(--dim);font-size:14.5px}
+.c .e:empty{display:none}
+.c.now>img{box-shadow:0 0 0 2px var(--hot)}
+h2{font-weight:400;font-size:26px;margin:28px 0 8px}
+.n{border-top:1px solid var(--line);margin-top:22px;padding-bottom:56px}.n ul{margin:0;padding-left:1.1em;max-width:72ch}.n li{margin:6px 0}.n a{color:var(--hot)}.n p{max-width:68ch;margin:0 0 12px}.n table{border-collapse:collapse;width:100%;max-width:860px;margin:6px 0 16px}.n th{text-align:left;font-weight:500;color:var(--hot)}.n td,.n th{padding:9px 18px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;width:50%}
+</style></head><body>
+<div id="st"><video id="v0" playsinline preload="auto"></video><video id="v1" playsinline preload="auto"></video><div id="msg" role="status"></div>
+<button id="big" aria-label="Play the film"><span><svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 1l19 11L2 23z" fill="currentColor"/></svg>Play, 8:46</span></button></div>
+<div class="w"><div class="bar"><button id="pp" aria-label="Play or pause"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path id="ic" d="M4 1l15 9L4 19z"/></svg></button>
+<div id="tr" role="slider" tabindex="0" aria-label="Position in the film" aria-valuemin="0"></div><span id="tm">0:00 / 8:46</span>
+<button id="mu" aria-label="Mute or unmute"><svg width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 7h4l5-5v16l-5-5H1z" fill="currentColor"/><path id="mw" d="M14 6q3 4 0 8M17 3q6 7 0 14"/></svg></button>
+<button id="fs" aria-label="Full screen"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7V1h6M13 1h6v6M19 13v6h-6M7 19H1v-6"/></svg></button></div>
+<h1>The hill</h1>
+<p class="lead">Alma is blindfolded in a parked car. Leo gets out to open a gate, and the handbrake slips. That small story is enough to read one line of maths about a whole universe.</p>
+<p class="key">No physics or maths needed. Pick a chapter to jump to it.</p>
+<div class="g" id="g"></div>
+<div class="n"><h2>The car on the hill</h2>
+<p>From inside, blindfolded, the car speeds up with its engine off, so somebody must be pushing. From outside, it is only rolling downhill. Dark energy is the name for that somebody.</p>
+<p>This is more than a likeness. Park a distance L from the brow of a hill that falls as the square of the distance, let go, and the car’s distance from the brow is L cosh(ατ/c). That is exactly the formula for the size of this universe.</p>
+<table><tr><th>In the car</th><th>In the universe</th></tr>
+<tr><td>Distance from the brow when parked</td><td>L, the smallest size of space</td></tr>
+<tr><td>The handbrake slips</td><td>τ = 0, when space is smallest</td></tr>
+<tr><td>How steep the hill is</td><td>α</td></tr>
+<tr><td>“Someone is pushing”</td><td>Λ, dark energy</td></tr>
+<tr><td>Standing outside the car</td><td>Standing in the fifth dimension</td></tr></table>
+<p><b>Where it stops working.</b> In a real car you would feel the tilt, and in space you feel nothing. The hill is not a place inside the universe. And a push and a hill give the same numbers from inside, so the picture explains but does not prove.</p>
+<h2>Orbits as relationships</h2>
+<table><tr><th>Between people</th><th>In the sky</th></tr>
+<tr><td>Holding on, each with a life of their own</td><td>An orbit: always falling, always missing</td></tr>
+<tr><td>Coming on too strong, love bombing</td><td>Phobos spirals in towards Mars, about 1.8 metres a century, until it crashes or is pulled apart at the Roche limit</td></tr>
+<tr><td>Losing feelings, drifting apart</td><td>Our Moon moves away 3.8 cm a year</td></tr>
+<tr><td>Face to face</td><td>Pluto and Charon turn in step</td></tr></table>
+<p>A spinning planet really does have a dividing line. Its tides pull moons inside that line inwards and push moons outside it outwards.</p>
+<p><b>Where it stops working.</b> Without tides, friction or a black hole, a planet placed slightly closer does not spiral in. It settles on a different oval.</p>
+<h2>Where the two pictures meet</h2>
+<p>Gravity pulls two things together and the slope spreads them apart. There is one distance where the two balance. For our galaxy and Andromeda it is 5 to 6 million light years. Andromeda is 2.5 million away, so the pull wins and it is coming towards us.</p>
+<h2>To think about next: before and after the Rindler choice</h2><ul>
+<li><b>Before:</b> flat five-dimensional space is an empty, level car park. There is no hill anywhere.</li>
+<li><b>Writing it with ξ:</b> every possible road is painted on the car park at once. It is still level and still empty.</li>
+<li><b>The choice, ξ = L:</b> take one road and stay on it. The slope belongs to the road, never to the car park.</li>
+<li><b>From outside:</b> the road pushes the car by α, always square to the road. <b>From inside:</b> nothing pushes along the road, yet everything spreads apart.</li></ul>
+<h2>What is still open</h2><ul>
+<li>Nobody knows whether our universe is a slice like this.</li>
+<li>The circle that turns α into α/2π was put in by hand, and it lands near the measured value, not on it (0.87 against 1.20).</li>
+<li>Most astronomers explain Vera Rubin’s stars with dark matter. Milgrom’s idea is an alternative, not a proven law.</li>
+<li>The hill in the film has no matter on it. With matter, the car is first shoved uphill by the Big Bang, slows for about 7.7 billion years, and then rolls down the far side.</li></ul>
+<h2>What is real, and what was drawn</h2><ul>
+<li><b>Real:</b> Earth (GOES-19, NOAA), the stars (Hipparcos, ESA), the distant galaxies (James Webb, JADES; NASA, ESA, CSA) and Rubin’s Galaxy (Hubble; NASA, ESA, B. Holwerda, with bright star streaks painted out).</li>
+<li><b>Drawn:</b> Alma, Leo, the car, the hill, the moons, Mars and Pluto. Sizes and distances are not to scale.</li>
+<li><b>Music:</b> Alma has a tune on violin and Leo has one on cello. Each is half of one piece, and they play together only once Leo is back in the car. Recorded instruments: Salamander Grand Piano by Alexander Holm (CC BY), VSCO 2 Community Edition (CC0) and tonejs-instruments. The narration is synthetic.</li></ul></div></div>
+<script>{
+const P=/*PARTS*/,S=/*SCENES*/,T=/*TOTAL*/;
+const $=i=>document.getElementById(i),v=[$('v0'),$('v1')],fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+let a=0,p=0,want=false,started=false,drag=false;
+const set=(k,i)=>{if(v[k].dataset.i!=i){v[k].dataset.i=i;v[k].src=P[i].f;v[k].load();}};
+const now=()=>P[p].t+(v[a].dataset.i==p?v[a].currentTime:0);
+const show=()=>{v[a].classList.add('on');v[1-a].classList.remove('on');};
+const play=()=>{const r=v[a].play();if(r)r.catch(()=>{want=false;ui();});};
+const next=()=>{if(p+1<P.length){v[a].pause();p++;a=1-a;set(a,p);if(v[a].currentTime>.05)v[a].currentTime=0;show();if(want)play();if(p+1<P.length)set(1-a,p+1);}else{want=false;ui();}};
+const seek=t=>{t=Math.max(0,Math.min(T-.2,t));let i=P.length-1;while(i>0&&P[i].t>t+.001)i--;const o=t-P[i].t;if(i!==p||v[a].dataset.i!=i){v[a].pause();if(v[1-a].dataset.i==i)a=1-a;p=i;set(a,p);show();}
+ const go=()=>{v[a].currentTime=o;};v[a].readyState>0?go():v[a].addEventListener('loadedmetadata',go,{once:true});if(want)play();ui();};
+const toggle=()=>{want=!want;if(want){if(!started){started=true;$('big').hidden=true;}if(now()>T-.5)seek(0);play();if(p+1<P.length)set(1-a,p+1);}else v[a].pause();ui();};
+const tr=$('tr');tr.innerHTML=S.map(s=>`<i style="left:${s.t/T*100}%;width:calc(${s.d/T*100}% - 2px)"></i>`).join('')+'<b></b>';tr.setAttribute('aria-valuemax',Math.round(T));const fill=tr.querySelector('b');
+$('g').innerHTML=S.map((s,i)=>`<button class="c" data-t="${s.t+.05}"><img src="web/s${i}.jpg" alt="" loading="lazy"><span class="e">${s.q.map(q=>`<img src="web/eq-${q}.png" alt="${s.a||''}">`).join('')}</span><p>${s.n}<span>${fmt(s.t)}${s.k?', '+s.k:''}</span></p></button>`).join('');
+const cards=[...document.querySelectorAll('.c')];cards.forEach(c=>c.onclick=()=>{want=true;started=true;$('big').hidden=true;seek(+c.dataset.t);$('st').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
+function ui(){const t=now();fill.style.width=t/T*100+'%';$('tm').textContent=fmt(t)+' / '+fmt(T);tr.setAttribute('aria-valuenow',Math.round(t));tr.setAttribute('aria-valuetext',fmt(t));$('ic').setAttribute('d',want?'M3 1h5v18H3zM12 1h5v18h-5z':'M4 1l15 9L4 19z');let j=S.length-1;while(j>0&&S[j].t>t+.01)j--;cards.forEach((c,i)=>c.classList.toggle('now',started&&i===j));}
+v.forEach((x,k)=>{x.onended=()=>{if(k===a)next();};x.ontimeupdate=()=>{if(k===a&&!drag)ui();};x.onwaiting=()=>{if(k===a&&want)$('msg').textContent='Loading';};x.onplaying=()=>{$('msg').textContent='';};x.onerror=()=>{if(k===a&&started)$('msg').textContent='This part of the film did not load. Pick a scene to try again.';x.dataset.i='';};x.onclick=toggle;});
+const pos=e=>{const r=tr.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*T;};
+tr.onpointerdown=e=>{drag=true;tr.setPointerCapture(e.pointerId);fill.style.width=pos(e)/T*100+'%';};tr.onpointermove=e=>{if(drag)fill.style.width=pos(e)/T*100+'%';};tr.onpointerup=e=>{if(!drag)return;drag=false;if(!started){started=true;$('big').hidden=true;want=true;}seek(pos(e));};
+tr.onkeydown=e=>{const d={ArrowRight:5,ArrowLeft:-5}[e.key];if(d){e.preventDefault();seek(now()+d);}else if(e.key===' '){e.preventDefault();toggle();}};
+$('pp').onclick=toggle;$('big').onclick=toggle;$('mu').onclick=()=>{const m=!v[0].muted;v.forEach(x=>x.muted=m);$('mw').style.display=m?'none':'';};
+$('fs').onclick=()=>{const s=$('st');if(document.fullscreenElement)document.exitFullscreen();else if(s.requestFullscreen)s.requestFullscreen().catch(()=>{});else if(v[a].webkitEnterFullscreen)v[a].webkitEnterFullscreen();};
+set(0,0);show();ui();
+}</script>
+</body></html>

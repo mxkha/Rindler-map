@@ -14,6 +14,8 @@ an interactive explorer of the geometry.
 | [`explorer/`](explorer/) | The interactive explorer: four linked panels over one time slider. Static files, no build step. |
 | [`film/`](film/) | The source of *The Slice*, a 6:50 narrated film of the whole chain, from flat 5D space to the open 2π problem. |
 | [`film2/`](film2/) | The source of *Inside the Slice*, a 5:05 first-person film: the Friedmann equations of the slice, the Big Bang with mass, κ = α at a black hole, the cone, and the 2π loop. |
+| [`film3/`](film3/) | The source of *The slice*, a 10:20 documentary of the whole framework told with real satellite, telescope and galaxy data. |
+| [`film4/`](film4/) | The source of *The hill*, an 8:46 story that explains the framework to people who have never done physics, and the notes on its metaphors. |
 
 ## The result in one paragraph
 
