@@ -1,0 +1,734 @@
+{
+"total": 305.724,
+"cues": [
+{
+"i": 0,
+"scene": "hole",
+"who": "Y",
+"t": 1.6,
+"d": 1.51,
+"text": "Okay. What am I looking at?"
+},
+{
+"i": 1,
+"scene": "hole",
+"who": "G",
+"t": 3.26,
+"d": 3.26,
+"text": "That's a black hole. And in a few minutes, you're going to fall into it."
+},
+{
+"i": 2,
+"scene": "hole",
+"who": "Y",
+"t": 6.62,
+"d": 0.666,
+"text": "I'm sorry, what?!"
+},
+{
+"i": 3,
+"scene": "hole",
+"who": "G",
+"t": 7.437,
+"d": 2.117,
+"text": "But first, you're going to build a universe. Hold on."
+},
+{
+"i": 4,
+"scene": "void",
+"who": "G",
+"t": 12.653,
+"d": 4.14,
+"text": "Rule one. Delete everything! Stars. Planets. Gravity. Gone."
+},
+{
+"i": 5,
+"scene": "void",
+"who": "Y",
+"t": 17.144,
+"d": 0.783,
+"text": "There's nothing here."
+},
+{
+"i": 6,
+"scene": "void",
+"who": "G",
+"t": 18.077,
+"d": 5.576,
+"text": "There's space! Flat, empty, five dimensions. Four of space, one of time. That's all you get."
+},
+{
+"i": 7,
+"scene": "cone",
+"who": "G",
+"t": 24.153,
+"d": 0.822,
+"text": "Now flash a light!"
+},
+{
+"i": 8,
+"scene": "cone",
+"who": "G",
+"t": 25.875,
+"d": 4.004,
+"text": "It spreads out as time goes up. That's the light cone. And we're outside it."
+},
+{
+"i": 9,
+"scene": "cone",
+"who": "G",
+"t": 30.229,
+"d": 4.827,
+"text": "Stay the same distance from the centre, forever. You can't just sit there. You have to curve!"
+},
+{
+"i": 10,
+"scene": "lock",
+"who": "G",
+"t": 35.456,
+"d": 4.955,
+"text": "That distance is ξ. Pick one. ξ equals c squared over alpha. Lock it!"
+},
+{
+"i": 11,
+"scene": "lock",
+"who": "Y",
+"t": 41.411,
+"d": 0.764,
+"text": "What did I just do?"
+},
+{
+"i": 12,
+"scene": "lock",
+"who": "G",
+"t": 42.325,
+"d": 0.851,
+"text": "You made a universe!"
+},
+{
+"i": 13,
+"scene": "lock",
+"who": "G",
+"t": 44.175,
+"d": 7.967,
+"text": "Look at that line. It's FLRW. A closed, expanding universe, the same form, term by term. We never put it in. It fell out!"
+},
+{
+"i": 14,
+"scene": "fried",
+"who": "Y",
+"t": 53.442,
+"d": 1.319,
+"text": "Cool! So what's it made of?"
+},
+{
+"i": 15,
+"scene": "fried",
+"who": "G",
+"t": 54.911,
+"d": 3.316,
+"text": "Ask Friedmann. His equations turn expansion into ingredients."
+},
+{
+"i": 16,
+"scene": "fried",
+"who": "G",
+"t": 58.827,
+"d": 5.592,
+"text": "Expansion gives you one, minus sech squared. Curvature gives you k, sech squared. Add them up."
+},
+{
+"i": 17,
+"scene": "fried",
+"who": "G",
+"t": 65.118,
+"d": 4.122,
+"text": "Boom! One, plus k minus one, sech squared. That's your density."
+},
+{
+"i": 18,
+"scene": "fried",
+"who": "Y",
+"t": 70.04,
+"d": 1.122,
+"text": "What does the k minus one do?"
+},
+{
+"i": 19,
+"scene": "fried",
+"who": "G",
+"t": 71.312,
+"d": 5.999,
+"text": "It's a switch! Our universe is closed. k is plus one. So that's zero, and the whole wave dies."
+},
+{
+"i": 20,
+"scene": "fried",
+"who": "G",
+"t": 77.911,
+"d": 4.241,
+"text": "Watch! Space gets twice as big, and the density doesn't drop. At all."
+},
+{
+"i": 21,
+"scene": "fried",
+"who": "Y",
+"t": 82.452,
+"d": 0.767,
+"text": "That's not matter."
+},
+{
+"i": 22,
+"scene": "fried",
+"who": "G",
+"t": 83.339,
+"d": 4.977,
+"text": "Nope! The pressure is negative. Minus rho c squared. That's dark energy!"
+},
+{
+"i": 23,
+"scene": "fried",
+"who": "G",
+"t": 88.917,
+"d": 6.301,
+"text": "Flip k to zero, or minus one, and you'd need stuff that breaks the rules. Empty space picked plus one for you."
+},
+{
+"i": 24,
+"scene": "bounce",
+"who": "Y",
+"t": 96.318,
+"d": 1.298,
+"text": "Hang on. Where's the Big Bang?"
+},
+{
+"i": 25,
+"scene": "bounce",
+"who": "G",
+"t": 97.766,
+"d": 4.726,
+"text": "There isn't one! This universe bounces. If you want a bang, you have to add mass."
+},
+{
+"i": 26,
+"scene": "bounce",
+"who": "G",
+"t": 102.892,
+"d": 4.624,
+"text": "A little mass? Still bounces. More. More! Now cross this line."
+},
+{
+"i": 27,
+"scene": "bounce",
+"who": "G",
+"t": 108.016,
+"d": 0.604,
+"text": "Three. Two. One."
+},
+{
+"i": 28,
+"scene": "bang",
+"who": "Y",
+"t": 109.27,
+"d": 0.487,
+"text": "Woah!"
+},
+{
+"i": 29,
+"scene": "bang",
+"who": "G",
+"t": 110.957,
+"d": 3.162,
+"text": "First second! Too hot for atoms. Too hot for anything."
+},
+{
+"i": 30,
+"scene": "bang",
+"who": "G",
+"t": 114.819,
+"d": 2.129,
+"text": "Three minutes. The first atomic nuclei!"
+},
+{
+"i": 31,
+"scene": "bang",
+"who": "G",
+"t": 117.648,
+"d": 4.041,
+"text": "Three hundred and eighty thousand years. The fog clears, and light runs free!"
+},
+{
+"i": 32,
+"scene": "dark",
+"who": "Y",
+"t": 122.889,
+"d": 0.618,
+"text": "It went dark."
+},
+{
+"i": 33,
+"scene": "dark",
+"who": "G",
+"t": 123.907,
+"d": 2.267,
+"text": "A hundred million years of dark. And then..."
+},
+{
+"i": 34,
+"scene": "dark",
+"who": "G",
+"t": 127.074,
+"d": 0.727,
+"text": "First stars!"
+},
+{
+"i": 35,
+"scene": "web",
+"who": "G",
+"t": 129.301,
+"d": 1.489,
+"text": "Then galaxies. Everywhere!"
+},
+{
+"i": 36,
+"scene": "web",
+"who": "G",
+"t": 131.389,
+"d": 4.989,
+"text": "Now watch your number. The hidden acceleration starts out infinite. It drops, and drops."
+},
+{
+"i": 37,
+"scene": "web",
+"who": "G",
+"t": 136.678,
+"d": 4.472,
+"text": "And here, it hits zero. That's the moment the universe stops braking, and hits the gas!"
+},
+{
+"i": 38,
+"scene": "web",
+"who": "G",
+"t": 141.651,
+"d": 4.849,
+"text": "Then it climbs to alpha, and stays there forever. Your slice is where this universe is heading."
+},
+{
+"i": 39,
+"scene": "gal",
+"who": "Y",
+"t": 147.9,
+"d": 1.166,
+"text": "Oh, wow. Can we go in there?"
+},
+{
+"i": 40,
+"scene": "gal",
+"who": "G",
+"t": 149.216,
+"d": 0.656,
+"text": "Hold on tight!"
+},
+{
+"i": 41,
+"scene": "gal",
+"who": "G",
+"t": 150.672,
+"d": 4.406,
+"text": "See those outer stars? They should crawl. Vera Rubin clocked them. They fly!"
+},
+{
+"i": 42,
+"scene": "gal",
+"who": "G",
+"t": 155.578,
+"d": 5.599,
+"text": "The trouble starts below one tiny acceleration. And your universe has one that's close. Alpha, over two pi."
+},
+{
+"i": 43,
+"scene": "data",
+"who": "G",
+"t": 162.177,
+"d": 8.802,
+"text": "Real data! Two thousand, six hundred and ninety-three points. Use Milgrom's idea, and alpha misses. Alpha over two pi goes straight through!"
+},
+{
+"i": 44,
+"scene": "data",
+"who": "Y",
+"t": 171.379,
+"d": 0.712,
+"text": "So we solved it?!"
+},
+{
+"i": 45,
+"scene": "data",
+"who": "G",
+"t": 172.211,
+"d": 4.309,
+"text": "No! I put that two pi in by hand. It's a clue. Keep it in your pocket."
+},
+{
+"i": 46,
+"scene": "lift",
+"who": "G",
+"t": 177.819,
+"d": 1.363,
+"text": "Next! Let go of your mug."
+},
+{
+"i": 47,
+"scene": "lift",
+"who": "Y",
+"t": 180.482,
+"d": 0.565,
+"text": "It's floating."
+},
+{
+"i": 48,
+"scene": "lift",
+"who": "G",
+"t": 181.347,
+"d": 0.587,
+"text": "Engine on!"
+},
+{
+"i": 49,
+"scene": "lift",
+"who": "G",
+"t": 182.934,
+"d": 1.725,
+"text": "Was that gravity, or was that the engine?"
+},
+{
+"i": 50,
+"scene": "lift",
+"who": "Y",
+"t": 184.859,
+"d": 0.419,
+"text": "I can't tell!"
+},
+{
+"i": 51,
+"scene": "lift",
+"who": "G",
+"t": 185.398,
+"d": 2.314,
+"text": "Nobody can! That's the equivalence principle."
+},
+{
+"i": 52,
+"scene": "hover",
+"who": "G",
+"t": 188.912,
+"d": 2.899,
+"text": "So hover here. Engine burning, right above a black hole."
+},
+{
+"i": 53,
+"scene": "hover",
+"who": "G",
+"t": 192.311,
+"d": 5.102,
+"text": "This is the line for the space around you. And this is your line, from the start. Same line!"
+},
+{
+"i": 54,
+"scene": "hover",
+"who": "G",
+"t": 198.012,
+"d": 6.545,
+"text": "The black hole calls it kappa. You call it alpha. Same slot, same job. The edge of a black hole is a Rindler horizon."
+},
+{
+"i": 55,
+"scene": "hover",
+"who": "G",
+"t": 205.157,
+"d": 4.488,
+"text": "And both edges glow. Hawking for the hole. Unruh for the engine. One formula!"
+},
+{
+"i": 56,
+"scene": "fall",
+"who": "G",
+"t": 210.745,
+"d": 0.965,
+"text": "Now, cut the engine."
+},
+{
+"i": 57,
+"scene": "fall",
+"who": "Y",
+"t": 212.809,
+"d": 0.629,
+"text": "I'm falling!"
+},
+{
+"i": 58,
+"scene": "fall",
+"who": "G",
+"t": 213.638,
+"d": 0.678,
+"text": "What do you feel?"
+},
+{
+"i": 59,
+"scene": "fall",
+"who": "Y",
+"t": 214.666,
+"d": 1.264,
+"text": "Nothing. Nothing at all."
+},
+{
+"i": 60,
+"scene": "fall",
+"who": "G",
+"t": 216.83,
+"d": 1.67,
+"text": "That was the edge. You just crossed it."
+},
+{
+"i": 61,
+"scene": "fall",
+"who": "Y",
+"t": 218.7,
+"d": 0.495,
+"text": "That was it?!"
+},
+{
+"i": 62,
+"scene": "fall",
+"who": "G",
+"t": 219.495,
+"d": 7.432,
+"text": "No wall. No bump. But space and time just swapped jobs. The centre isn't a place any more. It's a moment. And it's in your future."
+},
+{
+"i": 63,
+"scene": "eight",
+"who": "G",
+"t": 228.226,
+"d": 4.869,
+"text": "Eight years ago, you wrote this down. Cosh on time, sinh on space. That's the inside of the cone!"
+},
+{
+"i": 64,
+"scene": "eight",
+"who": "G",
+"t": 233.695,
+"d": 6.96,
+"text": "Top cone, black hole. Everything falls in. Bottom cone, play it backwards. Everything bursts out, like a Big Bang!"
+},
+{
+"i": 65,
+"scene": "eight",
+"who": "G",
+"t": 241.356,
+"d": 8.329,
+"text": "Now put the cone in your Friedmann equations. k is minus one. Density, zero. Pressure, zero. A universe made of pure expansion!"
+},
+{
+"i": 66,
+"scene": "worm",
+"who": "Y",
+"t": 250.985,
+"d": 1.106,
+"text": "And what's on the other side?"
+},
+{
+"i": 67,
+"scene": "worm",
+"who": "G",
+"t": 252.241,
+"d": 7.339,
+"text": "Your newest idea! Two opposite ends of the universe. Through space, it's pi L. Through the fifth dimension, only two L."
+},
+{
+"i": 68,
+"scene": "worm",
+"who": "Y",
+"t": 259.879,
+"d": 0.602,
+"text": "A shortcut!"
+},
+{
+"i": 69,
+"scene": "worm",
+"who": "G",
+"t": 260.632,
+"d": 6.002,
+"text": "And look where it goes! Right through your cone. Your old idea and your new idea are the same place!"
+},
+{
+"i": 70,
+"scene": "bridge",
+"who": "Y",
+"t": 267.533,
+"d": 0.565,
+"text": "Then let's go!"
+},
+{
+"i": 71,
+"scene": "bridge",
+"who": "G",
+"t": 269.698,
+"d": 0.77,
+"text": "It's closing!"
+},
+{
+"i": 72,
+"scene": "bridge",
+"who": "G",
+"t": 271.668,
+"d": 8.115,
+"text": "Nobody gets through. It's built like an Einstein-Rosen bridge. And the long way round? Even light, with all of time, only makes it half way. Pi."
+},
+{
+"i": 73,
+"scene": "loop",
+"who": "G",
+"t": 280.783,
+"d": 4.07,
+"text": "Now double it. There and back. Two pi. The loop that light can never finish."
+},
+{
+"i": 74,
+"scene": "loop",
+"who": "Y",
+"t": 285.253,
+"d": 1.544,
+"text": "Wait. That's the two pi in my pocket!"
+},
+{
+"i": 75,
+"scene": "loop",
+"who": "G",
+"t": 286.997,
+"d": 3.922,
+"text": "That's where it lives! Why would galaxies care? Nobody knows. Yet."
+},
+{
+"i": 76,
+"scene": "end",
+"who": "G",
+"t": 292.419,
+"d": 4.992,
+"text": "One choice. One number. An expanding universe, a black hole's edge, and a door that won't open."
+},
+{
+"i": 77,
+"scene": "end",
+"who": "Y",
+"t": 297.811,
+"d": 0.742,
+"text": "And the last step?"
+},
+{
+"i": 78,
+"scene": "end",
+"who": "G",
+"t": 298.753,
+"d": 1.471,
+"text": "Still dark. So, you coming?"
+}
+],
+"scenes": [
+{
+"name": "hole",
+"t": 0,
+"d": 12.338
+},
+{
+"name": "void",
+"t": 12.338,
+"d": 11.657
+},
+{
+"name": "cone",
+"t": 23.995,
+"d": 11.304
+},
+{
+"name": "lock",
+"t": 35.299,
+"d": 17.828
+},
+{
+"name": "fried",
+"t": 53.127,
+"d": 42.921
+},
+{
+"name": "bounce",
+"t": 96.048,
+"d": 12.997
+},
+{
+"name": "bang",
+"t": 109.045,
+"d": 13.686
+},
+{
+"name": "dark",
+"t": 122.731,
+"d": 6.39
+},
+{
+"name": "web",
+"t": 129.121,
+"d": 18.464
+},
+{
+"name": "gal",
+"t": 147.585,
+"d": 14.322
+},
+{
+"name": "data",
+"t": 161.907,
+"d": 15.597
+},
+{
+"name": "lift",
+"t": 177.504,
+"d": 11.093
+},
+{
+"name": "hover",
+"t": 188.597,
+"d": 21.923
+},
+{
+"name": "fall",
+"t": 210.52,
+"d": 17.391
+},
+{
+"name": "eight",
+"t": 227.911,
+"d": 22.759
+},
+{
+"name": "worm",
+"t": 250.67,
+"d": 16.638
+},
+{
+"name": "bridge",
+"t": 267.308,
+"d": 13.16
+},
+{
+"name": "loop",
+"t": 280.468,
+"d": 11.591
+},
+{
+"name": "end",
+"t": 292.059,
+"d": 13.665
+}
+]
+}

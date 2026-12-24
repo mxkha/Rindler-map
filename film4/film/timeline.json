@@ -1,0 +1,776 @@
+{
+"total": 526.441,
+"cues": [
+{
+"i": 0,
+"id": "a1",
+"scene": "line",
+"t": 5.2,
+"d": 2.419,
+"text": "This one line describes a whole universe."
+},
+{
+"i": 1,
+"id": "a2",
+"scene": "line",
+"t": 8.619,
+"d": 1.792,
+"text": "You don't need any maths to read it."
+},
+{
+"i": 2,
+"id": "a3",
+"scene": "line",
+"t": 11.212,
+"d": 2.352,
+"text": "You need two people, a car, and a hill."
+},
+{
+"i": 3,
+"id": "b1",
+"scene": "night",
+"t": 22.363,
+"d": 1.842,
+"text": "This is Alma, and this is Leo."
+},
+{
+"i": 4,
+"id": "b2",
+"scene": "night",
+"t": 25.106,
+"d": 3.8,
+"text": "Leo has planned a surprise, so Alma is wearing a blindfold."
+},
+{
+"i": 5,
+"id": "b3",
+"scene": "night",
+"t": 30.506,
+"d": 3.717,
+"text": "Leo parks, turns off the engine, and gets out to open a gate."
+},
+{
+"i": 6,
+"id": "b4",
+"scene": "night",
+"t": 35.923,
+"d": 4.087,
+"text": "Alma thinks the ground is flat. Nobody has mentioned the hill."
+},
+{
+"i": 7,
+"id": "b5",
+"scene": "night",
+"t": 41.511,
+"d": 1.409,
+"text": "Then the handbrake slips."
+},
+{
+"i": 8,
+"id": "b6",
+"scene": "night",
+"t": 45.52,
+"d": 2.415,
+"text": "Let's stop it there, and look up for a minute."
+},
+{
+"i": 9,
+"id": "c1",
+"scene": "orbit",
+"t": 50.935,
+"d": 2.009,
+"text": "How do two things stay together at all?"
+},
+{
+"i": 10,
+"id": "c2",
+"scene": "orbit",
+"t": 53.843,
+"d": 2.315,
+"text": "The Moon is falling towards us, right now."
+},
+{
+"i": 11,
+"id": "c3",
+"scene": "orbit",
+"t": 56.858,
+"d": 4.038,
+"text": "But it's also moving sideways, just fast enough that it keeps missing."
+},
+{
+"i": 12,
+"id": "c4",
+"scene": "orbit",
+"t": 61.996,
+"d": 5.465,
+"text": "That's an orbit. Enough pull to stay close, and enough of your own path not to crash."
+},
+{
+"i": 13,
+"id": "c5",
+"scene": "orbit",
+"t": 69.661,
+"d": 1.93,
+"text": "Get too close, and it goes wrong."
+},
+{
+"i": 14,
+"id": "c6",
+"scene": "orbit",
+"t": 72.291,
+"d": 6.184,
+"text": "Mars has a moon called Phobos, and it circles very low. Every year it comes a little closer."
+},
+{
+"i": 15,
+"id": "c7",
+"scene": "orbit",
+"t": 79.276,
+"d": 2.938,
+"text": "It's coming on too strong. Call it love bombing."
+},
+{
+"i": 16,
+"id": "c8",
+"scene": "orbit",
+"t": 83.114,
+"d": 6.966,
+"text": "One day Mars will pull on the near side so much harder than the far side, that the moon will probably come apart."
+},
+{
+"i": 17,
+"id": "c9",
+"scene": "orbit",
+"t": 93.479,
+"d": 1.911,
+"text": "Too far, and you get the opposite."
+},
+{
+"i": 18,
+"id": "c10",
+"scene": "orbit",
+"t": 96.09,
+"d": 4.507,
+"text": "Our own Moon slips away from us, by about four centimetres a year."
+},
+{
+"i": 19,
+"id": "c11",
+"scene": "orbit",
+"t": 101.398,
+"d": 4.42,
+"text": "There's no fight, and no moment you could point to. That's losing feelings."
+},
+{
+"i": 20,
+"id": "c12",
+"scene": "orbit",
+"t": 107.817,
+"d": 5.615,
+"text": "And some get it right. Pluto and its moon Charon turn together, always face to face."
+},
+{
+"i": 21,
+"id": "c13",
+"scene": "orbit",
+"t": 115.032,
+"d": 3.661,
+"text": "So here's the first rule. If you're near enough, the pull wins."
+},
+{
+"i": 22,
+"id": "d1",
+"scene": "car",
+"t": 122.294,
+"d": 1.155,
+"text": "Now, back to Alma."
+},
+{
+"i": 23,
+"id": "d2",
+"scene": "car",
+"t": 124.448,
+"d": 4.187,
+"text": "The engine is off. The car is moving. And it's getting faster."
+},
+{
+"i": 24,
+"id": "d3",
+"scene": "car",
+"t": 130.035,
+"d": 2.122,
+"text": "With a blindfold on, what would you think?"
+},
+{
+"i": 25,
+"id": "d4",
+"scene": "car",
+"t": 132.957,
+"d": 1.327,
+"text": "Someone must be pushing."
+},
+{
+"i": 26,
+"id": "d5",
+"scene": "car",
+"t": 136.284,
+"d": 6.084,
+"text": "But Leo is standing outside, and Leo can see that nobody is pushing. It's just rolling down a hill."
+},
+{
+"i": 27,
+"id": "d6",
+"scene": "car",
+"t": 143.968,
+"d": 6.758,
+"text": "It's the same car, at the same speed. Alma needs a mystery to explain it. Leo only needs the slope."
+},
+{
+"i": 28,
+"id": "e1",
+"scene": "push",
+"t": 154.726,
+"d": 1.562,
+"text": "We're the ones in the blindfold."
+},
+{
+"i": 29,
+"id": "e2",
+"scene": "push",
+"t": 158.288,
+"d": 6.529,
+"text": "In 1998, astronomers found that distant galaxies are moving apart, faster and faster."
+},
+{
+"i": 30,
+"id": "e3",
+"scene": "push",
+"t": 166.217,
+"d": 6.101,
+"text": "They looked for an engine, and couldn't find one. So whoever is pushing got a name: dark energy."
+},
+{
+"i": 31,
+"id": "e4",
+"scene": "push",
+"t": 173.318,
+"d": 2.055,
+"text": "Dark, because nobody knows what it is."
+},
+{
+"i": 32,
+"id": "e5",
+"scene": "push",
+"t": 176.373,
+"d": 3.626,
+"text": "In the maths it gets a letter, too. This one: lambda."
+},
+{
+"i": 33,
+"id": "f1",
+"scene": "outside",
+"t": 183.999,
+"d": 2.641,
+"text": "So let's do what Leo did, and get out of the car."
+},
+{
+"i": 34,
+"id": "f2",
+"scene": "outside",
+"t": 187.84,
+"d": 7.247,
+"text": "To see a hill, you stand beside it. To see the shape of a universe, you need one extra direction to stand in."
+},
+{
+"i": 35,
+"id": "f3",
+"scene": "outside",
+"t": 196.286,
+"d": 4.753,
+"text": "Start with nothing there at all. It's like an empty car park, perfectly flat."
+},
+{
+"i": 36,
+"id": "f4",
+"scene": "outside",
+"t": 202.439,
+"d": 5.16,
+"text": "Now draw one road across it, that always keeps the same distance from the middle."
+},
+{
+"i": 37,
+"id": "f5",
+"scene": "outside",
+"t": 208.499,
+"d": 7.01,
+"text": "Normally that would give you a circle. But one of these directions is time, and time bends the road into this."
+},
+{
+"i": 38,
+"id": "f6",
+"scene": "outside",
+"t": 217.91,
+"d": 2.381,
+"text": "Each ring is all of space, at one moment."
+},
+{
+"i": 39,
+"id": "f7",
+"scene": "outside",
+"t": 221.49,
+"d": 3.869,
+"text": "At the narrowest ring, nothing moves. That's the parked car."
+},
+{
+"i": 40,
+"id": "f8",
+"scene": "outside",
+"t": 226.76,
+"d": 5.45,
+"text": "Then the brake slips. The rings get wider, and everything on them spreads apart."
+},
+{
+"i": 41,
+"id": "f9",
+"scene": "outside",
+"t": 233.61,
+"d": 8.379,
+"text": "And it isn't just a nice comparison. The size of this universe, and a car rolling off a hill, follow exactly the same equation."
+},
+{
+"i": 42,
+"id": "f10",
+"scene": "outside",
+"t": 243.389,
+"d": 1.63,
+"text": "So nobody has to be pushing."
+},
+{
+"i": 43,
+"id": "g1",
+"scene": "letters",
+"t": 249.019,
+"d": 1.867,
+"text": "That road needs only two letters."
+},
+{
+"i": 44,
+"id": "g2",
+"scene": "letters",
+"t": 251.786,
+"d": 5.268,
+"text": "L is how far the road stays from the middle. It's about seventeen billion light years."
+},
+{
+"i": 45,
+"id": "g3",
+"scene": "letters",
+"t": 258.254,
+"d": 2.137,
+"text": "Alpha is how sharply the road bends."
+},
+{
+"i": 46,
+"id": "g4",
+"scene": "letters",
+"t": 261.391,
+"d": 10.023,
+"text": "You know what a bend does. It pushes you, sideways. This push is called a five, because it points in the extra direction, where nobody inside can look."
+},
+{
+"i": 47,
+"id": "g5",
+"scene": "letters",
+"t": 272.614,
+"d": 6.864,
+"text": "It's tiny. If you pushed a car that gently, it would take sixteen hundred years to reach motorway speed."
+},
+{
+"i": 48,
+"id": "g6",
+"scene": "letters",
+"t": 281.079,
+"d": 6.258,
+"text": "And H is the speedometer. It climbs, and then it settles, at a steady rate that alpha decides."
+},
+{
+"i": 49,
+"id": "h1",
+"scene": "torch",
+"t": 291.137,
+"d": 3.046,
+"text": "As the car rolls away, Leo signals with a torch."
+},
+{
+"i": 50,
+"id": "h2",
+"scene": "torch",
+"t": 295.582,
+"d": 6.327,
+"text": "Light is fast. But the road keeps stretching between them, so each flash takes longer than the last."
+},
+{
+"i": 51,
+"id": "h3",
+"scene": "torch",
+"t": 303.51,
+"d": 3.287,
+"text": "Then comes one flash that is the last to ever reach Alma."
+},
+{
+"i": 52,
+"id": "h4",
+"scene": "torch",
+"t": 308.596,
+"d": 5.083,
+"text": "Leo keeps signalling. Nobody stopped caring. There's just too much road."
+},
+{
+"i": 53,
+"id": "h5",
+"scene": "torch",
+"t": 315.679,
+"d": 6.048,
+"text": "That distance is real. More than half of the galaxies in this picture are already beyond it."
+},
+{
+"i": 54,
+"id": "h6",
+"scene": "torch",
+"t": 323.127,
+"d": 3.855,
+"text": "Physicists call it a horizon, and its pull is written kappa."
+},
+{
+"i": 55,
+"id": "h7",
+"scene": "torch",
+"t": 328.182,
+"d": 8.875,
+"text": "And it's very slightly warm. Stephen Hawking and Gary Gibbons worked out how warm. Bill Unruh found that being pushed feels warm, too."
+},
+{
+"i": 56,
+"id": "h8",
+"scene": "torch",
+"t": 338.057,
+"d": 3.593,
+"text": "Two different reasons, and both give the same temperature."
+},
+{
+"i": 57,
+"id": "i1",
+"scene": "bridge",
+"t": 345.45,
+"d": 1.966,
+"text": "So how far apart can two people be?"
+},
+{
+"i": 58,
+"id": "i2",
+"scene": "bridge",
+"t": 348.216,
+"d": 6.487,
+"text": "Put them on opposite sides of the universe. If each one sends a light, neither light will ever arrive."
+},
+{
+"i": 59,
+"id": "i3",
+"scene": "bridge",
+"t": 355.903,
+"d": 1.862,
+"text": "But the two lights do meet, half way."
+},
+{
+"i": 60,
+"id": "j1",
+"scene": "stars",
+"t": 362.765,
+"d": 2.82,
+"text": "There's one more mystery, and it's about holding on."
+},
+{
+"i": 61,
+"id": "j2",
+"scene": "stars",
+"t": 366.785,
+"d": 6.153,
+"text": "This is a real galaxy. The stars out here move so fast, that they should have left long ago."
+},
+{
+"i": 62,
+"id": "j3",
+"scene": "stars",
+"t": 374.138,
+"d": 2.946,
+"text": "Vera Rubin measured them. They all stayed."
+},
+{
+"i": 63,
+"id": "j4",
+"scene": "stars",
+"t": 378.884,
+"d": 4.486,
+"text": "Something is holding them. Most astronomers think it's matter we can't see."
+},
+{
+"i": 64,
+"id": "j5",
+"scene": "stars",
+"t": 384.27,
+"d": 9.438,
+"text": "Mordehai Milgrom had a different idea. When a pull gets very, very weak, it stops fading so fast. Some bonds hold harder from far away."
+},
+{
+"i": 65,
+"id": "j6",
+"scene": "stars",
+"t": 394.908,
+"d": 6.134,
+"text": "The strange part is where that starts. It's close to alpha, shared out around one full circle."
+},
+{
+"i": 66,
+"id": "j7",
+"scene": "stars",
+"t": 402.041,
+"d": 6.502,
+"text": "It's close, but not exact. And nobody knows why the circle belongs there. That part is still a guess."
+},
+{
+"i": 67,
+"id": "k1",
+"scene": "catch",
+"t": 412.543,
+"d": 1.209,
+"text": "So, back to the hill."
+},
+{
+"i": 68,
+"id": "k2",
+"scene": "catch",
+"t": 415.152,
+"d": 6.183,
+"text": "The slope pulls everything apart. But remember the first rule. If you're near enough, the pull wins."
+},
+{
+"i": 69,
+"id": "k3",
+"scene": "catch",
+"t": 422.335,
+"d": 3.689,
+"text": "That's why the hill can't stretch you, or the Earth, or our galaxy."
+},
+{
+"i": 70,
+"id": "k4",
+"scene": "catch",
+"t": 426.924,
+"d": 4.277,
+"text": "Andromeda, the big galaxy next door, is even coming towards us."
+},
+{
+"i": 71,
+"id": "k5",
+"scene": "catch",
+"t": 432.801,
+"d": 1.686,
+"text": "And Leo is still near enough."
+},
+{
+"i": 72,
+"id": "k6",
+"scene": "catch",
+"t": 443.087,
+"d": 3.156,
+"text": "The road still slopes. Now they're rolling together."
+},
+{
+"i": 73,
+"id": "l1",
+"scene": "read",
+"t": 451.044,
+"d": 1.472,
+"text": "Now look at that line again."
+},
+{
+"i": 74,
+"id": "l2",
+"scene": "read",
+"t": 454.116,
+"d": 1.966,
+"text": "Alpha, how sharply the road bends."
+},
+{
+"i": 75,
+"id": "l3",
+"scene": "read",
+"t": 456.582,
+"d": 1.233,
+"text": "L, how big it is."
+},
+{
+"i": 76,
+"id": "l4",
+"scene": "read",
+"t": 458.315,
+"d": 1.232,
+"text": "H, the speedometer."
+},
+{
+"i": 77,
+"id": "l5",
+"scene": "read",
+"t": 460.047,
+"d": 1.798,
+"text": "a five, the push nobody can see."
+},
+{
+"i": 78,
+"id": "l6",
+"scene": "read",
+"t": 462.345,
+"d": 1.786,
+"text": "Kappa, the pull of the horizon."
+},
+{
+"i": 79,
+"id": "l7",
+"scene": "read",
+"t": 464.631,
+"d": 2.166,
+"text": "Lambda, the one we blamed for pushing."
+},
+{
+"i": 80,
+"id": "l8",
+"scene": "read",
+"t": 467.298,
+"d": 1.116,
+"text": "And T, the warmth."
+},
+{
+"i": 81,
+"id": "l9",
+"scene": "read",
+"t": 469.614,
+"d": 2.907,
+"text": "Seven letters, and they all describe one road."
+},
+{
+"i": 82,
+"id": "l10",
+"scene": "read",
+"t": 474.32,
+"d": 8.557,
+"text": "Is our universe really a road like this? Nobody knows yet. From inside the car, a push and a hill feel exactly the same."
+},
+{
+"i": 83,
+"id": "l11",
+"scene": "read",
+"t": 484.877,
+"d": 2.747,
+"text": "But take the first two letters, and multiply them."
+},
+{
+"i": 84,
+"id": "l12",
+"scene": "read",
+"t": 488.825,
+"d": 3.811,
+"text": "You always get c squared. That's the speed of light, times itself."
+},
+{
+"i": 85,
+"id": "l13",
+"scene": "read",
+"t": 493.635,
+"d": 5.378,
+"text": "If one is bigger, the other is smaller. Together, they always make the same light."
+},
+{
+"i": 86,
+"id": "l14",
+"scene": "read",
+"t": 501.014,
+"d": 0.939,
+"text": "Alpha and L."
+},
+{
+"i": 87,
+"id": "l15",
+"scene": "read",
+"t": 502.953,
+"d": 0.988,
+"text": "Alma and Leo."
+}
+],
+"scenes": [
+{
+"name": "line",
+"t": 0,
+"d": 19.163
+},
+{
+"name": "night",
+"t": 19.163,
+"d": 30.371
+},
+{
+"name": "orbit",
+"t": 49.535,
+"d": 71.559
+},
+{
+"name": "car",
+"t": 121.094,
+"d": 32.232
+},
+{
+"name": "push",
+"t": 153.326,
+"d": 29.273
+},
+{
+"name": "outside",
+"t": 182.599,
+"d": 65.22
+},
+{
+"name": "letters",
+"t": 247.819,
+"d": 41.918
+},
+{
+"name": "torch",
+"t": 289.737,
+"d": 54.513
+},
+{
+"name": "bridge",
+"t": 344.25,
+"d": 17.115
+},
+{
+"name": "stars",
+"t": 361.365,
+"d": 49.778
+},
+{
+"name": "catch",
+"t": 411.143,
+"d": 38.101
+},
+{
+"name": "read",
+"t": 449.244,
+"d": 64.197
+},
+{
+"name": "credits",
+"t": 513.441,
+"d": 13.0
+}
+]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "the-slice-documentary",
+  "private": true,
+  "description": "Renders The slice, a documentary of the Rindler-map derivation",
+  "dependencies": { "katex": "0.16.11" }
+}

@@ -1,0 +1,950 @@
+{
+"total": 620.742,
+"cues": [
+{
+"i": 0,
+"scene": "space",
+"t": 15.5,
+"d": 2.072,
+"text": "Come with me on a thought experiment."
+},
+{
+"i": 1,
+"scene": "space",
+"t": 18.572,
+"d": 1.577,
+"text": "First, we take things away."
+},
+{
+"i": 2,
+"scene": "space",
+"t": 20.85,
+"d": 0.682,
+"text": "The planet."
+},
+{
+"i": 3,
+"scene": "space",
+"t": 23.832,
+"d": 0.764,
+"text": "The stars."
+},
+{
+"i": 4,
+"scene": "space",
+"t": 27.196,
+"d": 1.761,
+"text": "All matter, and all gravity."
+},
+{
+"i": 5,
+"scene": "space",
+"t": 32.557,
+"d": 1.526,
+"text": "What's left is flat space."
+},
+{
+"i": 6,
+"scene": "space",
+"t": 34.883,
+"d": 3.43,
+"text": "Four directions to move in, and one direction of time."
+},
+{
+"i": 7,
+"scene": "space",
+"t": 39.214,
+"d": 2.206,
+"text": "Five dimensions, and nothing in them."
+},
+{
+"i": 8,
+"scene": "line",
+"t": 49.62,
+"d": 1.79,
+"text": "At the centre, one flash of light."
+},
+{
+"i": 9,
+"scene": "line",
+"t": 52.81,
+"d": 4.044,
+"text": "It spreads out as it climbs through time, and its path is a cone."
+},
+{
+"i": 10,
+"scene": "line",
+"t": 57.853,
+"d": 1.32,
+"text": "We're outside that cone."
+},
+{
+"i": 11,
+"scene": "line",
+"t": 60.173,
+"d": 5.945,
+"text": "Out here, every point has a distance from the centre that everyone agrees on. Call it ξ."
+},
+{
+"i": 12,
+"scene": "line",
+"t": 67.118,
+"d": 3.71,
+"text": "All the points at one ξ make a surface, curved like this."
+},
+{
+"i": 13,
+"scene": "line",
+"t": 73.228,
+"d": 3.111,
+"text": "Rewrite flat space using ξ, and you get this line."
+},
+{
+"i": 14,
+"scene": "line",
+"t": 77.94,
+"d": 1.919,
+"text": "It's still empty, and still flat."
+},
+{
+"i": 15,
+"scene": "line",
+"t": 80.859,
+"d": 5.104,
+"text": "But look at the first term. How fast your clock runs depends on which surface you're on."
+},
+{
+"i": 16,
+"scene": "choice",
+"t": 90.563,
+"d": 2.348,
+"text": "Now the one choice that everything rests on."
+},
+{
+"i": 17,
+"scene": "choice",
+"t": 93.81,
+"d": 4.284,
+"text": "Pick the single surface where the label τ and your own clock agree."
+},
+{
+"i": 18,
+"scene": "choice",
+"t": 99.495,
+"d": 1.591,
+"text": "Stay on it. Don't step off."
+},
+{
+"i": 19,
+"scene": "choice",
+"t": 103.086,
+"d": 5.252,
+"text": "The fifth direction drops out of the line, and what remains is an expanding universe."
+},
+{
+"i": 20,
+"scene": "choice",
+"t": 109.538,
+"d": 3.142,
+"text": "We didn't add it. It was one slice of empty space."
+},
+{
+"i": 21,
+"scene": "choice",
+"t": 115.28,
+"d": 3.793,
+"text": "At any one moment, space is closed, like the skin of a sphere."
+},
+{
+"i": 22,
+"scene": "choice",
+"t": 119.973,
+"d": 4.399,
+"text": "It was smallest at the bounce, with radius L, and it grows from there."
+},
+{
+"i": 23,
+"scene": "hubble",
+"t": 128.572,
+"d": 1.408,
+"text": "How fast does it expand?"
+},
+{
+"i": 24,
+"scene": "hubble",
+"t": 130.78,
+"d": 1.424,
+"text": "At the bounce, not at all."
+},
+{
+"i": 25,
+"scene": "hubble",
+"t": 133.003,
+"d": 3.513,
+"text": "Then faster and faster, until it settles to a steady rate."
+},
+{
+"i": 26,
+"scene": "hubble",
+"t": 138.316,
+"d": 3.496,
+"text": "That final rate is alpha, divided by the speed of light."
+},
+{
+"i": 27,
+"scene": "hubble",
+"t": 142.813,
+"d": 5.446,
+"text": "The acceleration we started with, and the expansion we end with, are the same number."
+},
+{
+"i": 28,
+"scene": "friedmann",
+"t": 153.659,
+"d": 1.77,
+"text": "So what is this universe made of?"
+},
+{
+"i": 29,
+"scene": "friedmann",
+"t": 156.229,
+"d": 1.941,
+"text": "Friedmann's equations can tell us."
+},
+{
+"i": 30,
+"scene": "friedmann",
+"t": 158.87,
+"d": 3.75,
+"text": "They turn the way space grows into a density, and a pressure."
+},
+{
+"i": 31,
+"scene": "friedmann",
+"t": 165.02,
+"d": 3.586,
+"text": "In both, there's a wave that depends on k, the shape of space."
+},
+{
+"i": 32,
+"scene": "friedmann",
+"t": 169.806,
+"d": 4.292,
+"text": "Our slice is closed, so k is one, and the wave cancels itself out."
+},
+{
+"i": 33,
+"scene": "friedmann",
+"t": 176.698,
+"d": 5.969,
+"text": "What's left is a density that never thins, however much space grows, and a pressure below zero."
+},
+{
+"i": 34,
+"scene": "friedmann",
+"t": 183.867,
+"d": 1.155,
+"text": "That is dark energy."
+},
+{
+"i": 35,
+"scene": "friedmann",
+"t": 186.022,
+"d": 4.228,
+"text": "Nobody added it. It's the bending of the slice, read as a substance."
+},
+{
+"i": 36,
+"scene": "mass",
+"t": 194.05,
+"d": 4.443,
+"text": "There's something missing. This universe has no beginning. It bounces."
+},
+{
+"i": 37,
+"scene": "mass",
+"t": 199.693,
+"d": 0.896,
+"text": "So add matter."
+},
+{
+"i": 38,
+"scene": "mass",
+"t": 201.389,
+"d": 1.8,
+"text": "A little, and it still bounces."
+},
+{
+"i": 39,
+"scene": "mass",
+"t": 204.089,
+"d": 1.927,
+"text": "Add more, and the waist gets thinner."
+},
+{
+"i": 40,
+"scene": "mass",
+"t": 207.015,
+"d": 2.737,
+"text": "Past one critical amount, it closes completely."
+},
+{
+"i": 41,
+"scene": "mass",
+"t": 210.752,
+"d": 1.469,
+"text": "And now there's a first moment."
+},
+{
+"i": 42,
+"scene": "mass",
+"t": 212.921,
+"d": 0.859,
+"text": "A Big Bang."
+},
+{
+"i": 43,
+"scene": "mass",
+"t": 219.78,
+"d": 3.386,
+"text": "But matter thins out as space grows, and the slice doesn't."
+},
+{
+"i": 44,
+"scene": "mass",
+"t": 223.966,
+"d": 4.701,
+"text": "So in the end, every such universe settles onto the slice we started with."
+},
+{
+"i": 45,
+"scene": "mass",
+"t": 229.567,
+"d": 1.524,
+"text": "Ours is on its way there now."
+},
+{
+"i": 46,
+"scene": "mass",
+"t": 231.791,
+"d": 3.433,
+"text": "Today it expands a little faster than it will at the end."
+},
+{
+"i": 47,
+"scene": "a5",
+"t": 239.424,
+"d": 1.168,
+"text": "What is alpha, really?"
+},
+{
+"i": 48,
+"scene": "a5",
+"t": 241.591,
+"d": 2.104,
+"text": "Think of flying straight along the equator."
+},
+{
+"i": 49,
+"scene": "a5",
+"t": 244.496,
+"d": 1.551,
+"text": "You never turn left or right."
+},
+{
+"i": 50,
+"scene": "a5",
+"t": 247.047,
+"d": 2.551,
+"text": "Yet from outside, your path is always bending."
+},
+{
+"i": 51,
+"scene": "a5",
+"t": 252.198,
+"d": 4.412,
+"text": "Our ship does the same thing. It floats. No engine, no push."
+},
+{
+"i": 52,
+"scene": "a5",
+"t": 257.61,
+"d": 8.054,
+"text": "But seen from five dimensions it accelerates, always at alpha, always straight out of the surface, where nobody inside can look."
+},
+{
+"i": 53,
+"scene": "a5",
+"t": 267.864,
+"d": 1.249,
+"text": "Now fire the engine."
+},
+{
+"i": 54,
+"scene": "a5",
+"t": 270.313,
+"d": 3.102,
+"text": "That's an acceleration you can feel, along the surface."
+},
+{
+"i": 55,
+"scene": "a5",
+"t": 274.215,
+"d": 1.931,
+"text": "The hidden one stays at right angles."
+},
+{
+"i": 56,
+"scene": "a5",
+"t": 276.946,
+"d": 2.943,
+"text": "So the two combine like the sides of a right triangle."
+},
+{
+"i": 57,
+"scene": "heat",
+"t": 286.289,
+"d": 1.521,
+"text": "Expansion has a price."
+},
+{
+"i": 58,
+"scene": "heat",
+"t": 288.81,
+"d": 3.877,
+"text": "Past a certain distance, light sent to us now will never arrive."
+},
+{
+"i": 59,
+"scene": "heat",
+"t": 293.888,
+"d": 2.961,
+"text": "Galaxies drift toward that edge, redden, and fade."
+},
+{
+"i": 60,
+"scene": "heat",
+"t": 300.849,
+"d": 2.511,
+"text": "That edge is a horizon, with its own gravity."
+},
+{
+"i": 61,
+"scene": "heat",
+"t": 304.16,
+"d": 1.754,
+"text": "Work it out, and it's alpha again."
+},
+{
+"i": 62,
+"scene": "heat",
+"t": 307.914,
+"d": 1.42,
+"text": "And horizons are warm."
+},
+{
+"i": 63,
+"scene": "heat",
+"t": 310.234,
+"d": 2.911,
+"text": "Gibbons and Hawking give a temperature to the edge."
+},
+{
+"i": 64,
+"scene": "heat",
+"t": 314.044,
+"d": 2.539,
+"text": "Unruh gives one to our hidden acceleration."
+},
+{
+"i": 65,
+"scene": "heat",
+"t": 317.583,
+"d": 5.492,
+"text": "Two different questions, asked in two different places, and the answers are identical."
+},
+{
+"i": 66,
+"scene": "beta",
+"t": 326.875,
+"d": 2.829,
+"text": "Look at the bottom of that fraction. Two pi."
+},
+{
+"i": 67,
+"scene": "beta",
+"t": 330.704,
+"d": 1.606,
+"text": "Where does a circle come from?"
+},
+{
+"i": 68,
+"scene": "beta",
+"t": 335.709,
+"d": 1.838,
+"text": "Take time, and turn it imaginary."
+},
+{
+"i": 69,
+"scene": "beta",
+"t": 338.547,
+"d": 5.534,
+"text": "In the maths, a minus sign becomes a plus, and our open surface closes into a sphere."
+},
+{
+"i": 70,
+"scene": "beta",
+"t": 346.281,
+"d": 2.096,
+"text": "On a sphere you can go all the way round."
+},
+{
+"i": 71,
+"scene": "beta",
+"t": 349.278,
+"d": 5.021,
+"text": "One full turn is two pi, and the length of that loop is what sets the temperature."
+},
+{
+"i": 72,
+"scene": "beta",
+"t": 356.499,
+"d": 3.267,
+"text": "So this universe carries two natural accelerations."
+},
+{
+"i": 73,
+"scene": "beta",
+"t": 360.566,
+"d": 3.145,
+"text": "Divide c squared by its radius, and you get alpha."
+},
+{
+"i": 74,
+"scene": "beta",
+"t": 364.711,
+"d": 3.461,
+"text": "Divide by the full circle, and you get alpha over two pi."
+},
+{
+"i": 75,
+"scene": "beta",
+"t": 369.172,
+"d": 1.409,
+"text": "Hold on to that second one."
+},
+{
+"i": 76,
+"scene": "bridge",
+"t": 374.181,
+"d": 3.053,
+"text": "Pick two places on opposite sides of this universe."
+},
+{
+"i": 77,
+"scene": "bridge",
+"t": 378.234,
+"d": 3.439,
+"text": "Through space, the way between them is long, and it curves."
+},
+{
+"i": 78,
+"scene": "bridge",
+"t": 382.672,
+"d": 3.796,
+"text": "Through the fifth dimension, there's a straight line, and it's shorter."
+},
+{
+"i": 79,
+"scene": "bridge",
+"t": 388.068,
+"d": 3.653,
+"text": "It runs right through the middle, through the cone we started from."
+},
+{
+"i": 80,
+"scene": "bridge",
+"t": 394.122,
+"d": 3.566,
+"text": "But we live on the surface. Nothing here can take that road."
+},
+{
+"i": 81,
+"scene": "bridge",
+"t": 399.288,
+"d": 1.094,
+"text": "And the long way round?"
+},
+{
+"i": 82,
+"scene": "bridge",
+"t": 401.182,
+"d": 4.923,
+"text": "Even a ray of light, given all of time, gets exactly halfway. No further."
+},
+{
+"i": 83,
+"scene": "bridge",
+"t": 407.905,
+"d": 2.76,
+"text": "It's a bridge you can work out, and never cross."
+},
+{
+"i": 84,
+"scene": "bridge",
+"t": 412.666,
+"d": 2.829,
+"text": "Halfway is pi. There and back is two pi."
+},
+{
+"i": 85,
+"scene": "bridge",
+"t": 416.395,
+"d": 3.434,
+"text": "That's the full circle again, and no light ever finishes it."
+},
+{
+"i": 86,
+"scene": "rubin",
+"t": 425.628,
+"d": 1.535,
+"text": "Now a very different place."
+},
+{
+"i": 87,
+"scene": "rubin",
+"t": 428.164,
+"d": 0.789,
+"text": "A galaxy."
+},
+{
+"i": 88,
+"scene": "rubin",
+"t": 433.553,
+"d": 5.98,
+"text": "Its outer stars should orbit slowly, because so little visible matter is left to pull on them."
+},
+{
+"i": 89,
+"scene": "rubin",
+"t": 440.933,
+"d": 1.473,
+"text": "Vera Rubin measured them."
+},
+{
+"i": 90,
+"scene": "rubin",
+"t": 443.305,
+"d": 1.19,
+"text": "They don't slow down."
+},
+{
+"i": 91,
+"scene": "rubin",
+"t": 447.895,
+"d": 3.211,
+"text": "The trouble always starts below one tiny acceleration."
+},
+{
+"i": 92,
+"scene": "rubin",
+"t": 452.006,
+"d": 3.781,
+"text": "About one ten-billionth of a metre per second, every second."
+},
+{
+"i": 93,
+"scene": "rubin",
+"t": 456.987,
+"d": 1.938,
+"text": "It's a number that comes from stars."
+},
+{
+"i": 94,
+"scene": "rubin",
+"t": 459.726,
+"d": 4.831,
+"text": "And it's close to alpha over two pi, a number that came from the whole universe."
+},
+{
+"i": 95,
+"scene": "law",
+"t": 468.557,
+"d": 7.761,
+"text": "In 1999, Mordehai Milgrom asked whether inertia itself comes from the extra warmth you see when you accelerate."
+},
+{
+"i": 96,
+"scene": "law",
+"t": 477.218,
+"d": 1.656,
+"text": "That's a guess, not a theorem."
+},
+{
+"i": 97,
+"scene": "law",
+"t": 480.274,
+"d": 5.724,
+"text": "But on our slice, the triangle gives both temperatures: one for moving, one for resting."
+},
+{
+"i": 98,
+"scene": "law",
+"t": 486.898,
+"d": 1.049,
+"text": "Take the difference."
+},
+{
+"i": 99,
+"scene": "law",
+"t": 489.147,
+"d": 1.414,
+"text": "Let gravity do the pushing."
+},
+{
+"i": 100,
+"scene": "law",
+"t": 491.761,
+"d": 1.383,
+"text": "Square it, and tidy up."
+},
+{
+"i": 101,
+"scene": "law",
+"t": 495.144,
+"d": 1.039,
+"text": "Out comes a law."
+},
+{
+"i": 102,
+"scene": "law",
+"t": 498.183,
+"d": 2.13,
+"text": "Close to a galaxy's centre, it's Newton's."
+},
+{
+"i": 103,
+"scene": "law",
+"t": 501.213,
+"d": 5.398,
+"text": "Far out, where the pull is weak, the distance cancels, and the stars keep their speed."
+},
+{
+"i": 104,
+"scene": "data",
+"t": 511.21,
+"d": 1.03,
+"text": "So let's test it."
+},
+{
+"i": 105,
+"scene": "data",
+"t": 513.24,
+"d": 2.908,
+"text": "Every point of light here is a real measurement."
+},
+{
+"i": 106,
+"scene": "data",
+"t": 516.948,
+"d": 5.918,
+"text": "Two thousand, six hundred and ninety-three of them, from a hundred and fifty-three galaxies."
+},
+{
+"i": 107,
+"scene": "data",
+"t": 527.866,
+"d": 2.163,
+"text": "Put alpha into the law, and it misses."
+},
+{
+"i": 108,
+"scene": "data",
+"t": 530.829,
+"d": 1.74,
+"text": "More than twice too much gravity."
+},
+{
+"i": 109,
+"scene": "data",
+"t": 534.569,
+"d": 1.551,
+"text": "Put in alpha over two pi,"
+},
+{
+"i": 110,
+"scene": "data",
+"t": 536.72,
+"d": 1.631,
+"text": "and it runs right through them."
+},
+{
+"i": 111,
+"scene": "data",
+"t": 546.352,
+"d": 1.668,
+"text": "But I put that two pi in by hand."
+},
+{
+"i": 112,
+"scene": "open",
+"t": 551.419,
+"d": 0.853,
+"text": "That's the gap."
+},
+{
+"i": 113,
+"scene": "open",
+"t": 553.672,
+"d": 2.059,
+"text": "The galaxies seem to use the circle."
+},
+{
+"i": 114,
+"scene": "open",
+"t": 556.731,
+"d": 1.646,
+"text": "The law only knows the radius."
+},
+{
+"i": 115,
+"scene": "open",
+"t": 560.577,
+"d": 1.149,
+"text": "And there's more to answer."
+},
+{
+"i": 116,
+"scene": "open",
+"t": 562.327,
+"d": 4.082,
+"text": "A star in orbit is falling freely, so it shouldn't feel this at all."
+},
+{
+"i": 117,
+"scene": "open",
+"t": 567.308,
+"d": 4.275,
+"text": "And the planets should feel a small extra pull, that nobody has found."
+},
+{
+"i": 118,
+"scene": "open",
+"t": 575.184,
+"d": 1.73,
+"text": "So here is what we can stand on."
+},
+{
+"i": 119,
+"scene": "open",
+"t": 577.914,
+"d": 3.352,
+"text": "Empty space, one choice, and a universe falls out,"
+},
+{
+"i": 120,
+"scene": "open",
+"t": 581.666,
+"d": 2.649,
+"text": "with a single number running all the way through it."
+},
+{
+"i": 121,
+"scene": "open",
+"t": 590.315,
+"d": 1.535,
+"text": "The last step is still dark."
+},
+{
+"i": 122,
+"scene": "open",
+"t": 593.049,
+"d": 0.848,
+"text": "That's all right."
+},
+{
+"i": 123,
+"scene": "open",
+"t": 595.097,
+"d": 1.645,
+"text": "That's where the ship is pointed."
+}
+],
+"scenes": [
+{
+"name": "space",
+"t": 0,
+"d": 48.42
+},
+{
+"name": "line",
+"t": 48.42,
+"d": 40.743
+},
+{
+"name": "choice",
+"t": 89.163,
+"d": 38.209
+},
+{
+"name": "hubble",
+"t": 127.372,
+"d": 23.687
+},
+{
+"name": "friedmann",
+"t": 151.059,
+"d": 41.791
+},
+{
+"name": "mass",
+"t": 192.85,
+"d": 45.174
+},
+{
+"name": "a5",
+"t": 238.024,
+"d": 44.866
+},
+{
+"name": "heat",
+"t": 282.889,
+"d": 43.186
+},
+{
+"name": "beta",
+"t": 326.075,
+"d": 46.906
+},
+{
+"name": "bridge",
+"t": 372.981,
+"d": 49.647
+},
+{
+"name": "rubin",
+"t": 422.628,
+"d": 44.929
+},
+{
+"name": "law",
+"t": 467.557,
+"d": 42.053
+},
+{
+"name": "data",
+"t": 509.61,
+"d": 40.809
+},
+{
+"name": "open",
+"t": 550.419,
+"d": 51.323
+},
+{
+"name": "credits",
+"t": 601.742,
+"d": 19.0
+}
+]
+}
